@@ -612,6 +612,9 @@ li {
 :root:has(#tgl_dbg:checked) :is(.output.fitw, .output.fith) {
   visibility: visible;
 }
+:root:not(:has(#tgl_dbg:checked)) :is(.output.fitw, .output.fith) {
+  visibility: hidden;
+}
 .output.fitw,
 .output.fith {
   display: block;

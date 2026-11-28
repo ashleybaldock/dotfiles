@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Standalone Images
 // @namespace   mayhem
-// @version     1.2.434
+// @version     1.2.436
 // @author      flowsINtomAyHeM
 // @downloadURL http://localhost:3333/vm/standaloneImage.user.js
 // @match       *://*/*
@@ -174,8 +174,8 @@ const initImage = ({
       });
 
       /* pixel display size */
-      const pixelw = getRegisteredCSSProperty({ name: 'pixelw' }),
-        pixelh = getRegisteredCSSProperty({ name: 'pixelh' });
+      const pixelw = getRegisteredCSSProperty({ name: 'pixelw' }).value,
+        pixelh = getRegisteredCSSProperty({ name: 'pixelh' }).value;
 
       setRegisteredCSSProperty({
         name: '--picker-zoom-x',

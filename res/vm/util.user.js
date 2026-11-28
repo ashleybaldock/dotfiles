@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          Utils for Userscripts
 // @namespace     mayhem
-// @version       1.1.318
+// @version       1.1.320
 // @author        flowsINtomAyHeM
 // @downloadURL   http://localhost:3333/vm/util.user.js
 // @exclude-match *
@@ -258,20 +258,14 @@ const {
     name: _name,
     initialValue,
     syntax,
-  }) => {
-    const name = `${/^--/.test(_name) ? '' : '--'}${_name}`;
+  }) => propertyWrapper(prefixedNames(_name));
+  const propertyWrapper = ({ name, on: _on = document.documentElement }) => {
+    const getRegisteredCSSPropertyValue = (on = _on) =>
+      window.getComputedStyle(on).getPropertyValue(name);
 
-    return window.getComputedStyle(on).getPropertyValue(name);
-  };
-
-  const propertyWrapper = ({
-    name,
-    on: _on,
-    _on = document.documentElement,
-  }) => {
     return {
       get value() {
-        return getRegisteredCSSProperty({ name });
+        return getRegisteredCSSPropertyValue();
       },
       set value(newValue) {
         setRegisteredCSSProperty({ name, value: newValue });
@@ -287,10 +281,11 @@ const {
       },
 
       set: ({ value: newValue, on = _on }) => {
-        return setRegisteredCSSProperty({ name, value: newValue, on });
+        setRegisteredCSSProperty({ name, value: newValue, on });
+        return this;
       },
-      get: ({ from = _on }) => {
-        return getRegisteredCSSProperty({ name, from });
+      get: ({ on = _on }) => {
+        return getRegisteredCSSPropertyValue(on);
       },
     };
   };

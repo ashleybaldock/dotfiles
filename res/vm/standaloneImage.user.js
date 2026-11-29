@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Standalone Images
 // @namespace   mayhem
-// @version     1.2.436
+// @version     1.2.438
 // @author      flowsINtomAyHeM
 // @downloadURL http://localhost:3333/vm/standaloneImage.user.js
 // @match       *://*/*
@@ -136,21 +136,16 @@ const initImage = ({
   });
 
   const onloadImg = (image) => {
-    const { naturalWidth, naturalHeight } = image;
-
-    setRegisteredCSSProperty({
-      name: '--naturalw',
-      value: naturalWidth,
-      syntax: '<integer>',
+    let naturalw = setRegisteredCSSProperty({
+      name: 'naturalw',
+      value: image.naturalWidth,
     });
-    canvasOriginal.setAttribute('width', naturalWidth);
-
-    setRegisteredCSSProperty({
-      name: '--naturalh',
-      value: naturalHeight,
-      syntax: '<integer>',
+    canvasOriginal.setAttribute('width', naturalw.value);
+    let naturalh = setRegisteredCSSProperty({
+      name: 'naturalh',
+      value: image.naturalHeight,
     });
-    canvasOriginal.setAttribute('height', naturalHeight);
+    canvasOriginal.setAttribute('width', naturalh.value);
 
     const ctx = canvasOriginal.getContext('2d');
     ctx.drawImage(image, 0, 0);

@@ -2458,3 +2458,23 @@ radial-gradient(closest-side circle at center, #ffff 0%, #ffff 100%);
   mask-size: cover;
   mask-composite: intersect; */
 }
+.picker > canvas {
+  background-attachment: local, fixed, local, fixed;
+  background-position:
+    50% 50%,
+    var(--bgpos),
+    50% 50%,
+    var(--bgpos);
+  background-size: cover, var(--bgsize), cover, var(--bgsize);
+  background-image:
+    linear-gradient(#2220, #3330), var(--bgimage, var(--bgimage-null)),
+    linear-gradient(
+      to right,
+      hsl(from var(--cursor-rgba) h s l / 50%),
+      hsl(from var(--cursor-rgba) h s l / 0%) 30% 70%,
+      hsl(from var(--cursor-rgba) h s l / 50%)
+    ),
+    var(--bgimage, var(--bgimage-null));
+  background-repeat: no-repeat, repeat, no-repeat, repeat;
+  background-clip: padding-box, border-box, padding-box, content-box;
+}

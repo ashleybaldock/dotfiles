@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          Utils for Userscripts
 // @namespace     mayhem
-// @version       1.1.320
+// @version       1.1.324
 // @author        flowsINtomAyHeM
 // @downloadURL   http://localhost:3333/vm/util.user.js
 // @exclude-match *
@@ -220,16 +220,17 @@ const {
       inherits,
       initialValue,
     };
-    if (registeredCSSProps.has(property.name)) {
-      return true;
+    if (!registeredCSSProps.has(property.name)) {
+      try {
+        window.CSS.registerProperty(property);
+        registeredCSSProps.add(name, property);
+      } catch (InvalidModificationError) {
+        console.warn(
+          `addRegisteredCSSProperty: attempt to redefine property '${property.name}' failed`,
+        );
+      }
     }
-    try {
-      window.CSS.registerProperty(property);
-      registeredCSSProps.add(name, property);
-      return true;
-    } catch (InvalidModificationError) {
-      return false;
-    }
+    return propertyWrapper(property);
   };
 
   const setRegisteredCSSProperty = ({
@@ -251,15 +252,21 @@ const {
 
     on.style.setProperty(name, output);
     on.style.setProperty(s_name, s_output);
+
+    return propertyWrapper({ _name, on });
   };
 
   const getRegisteredCSSProperty = ({
     on = document.documentElement,
     name: _name,
-    initialValue,
-    syntax,
-  }) => propertyWrapper(prefixedNames(_name));
-  const propertyWrapper = ({ name, on: _on = document.documentElement }) => {
+  }) => propertyWrapper({ ...prefixedNames(_name), on });
+
+  const propertyWrapper = ({
+    name: _name,
+    on: _on = document.documentElement,
+  }) => {
+    const { name, s_name } = prefixedNames(_name);
+
     const getRegisteredCSSPropertyValue = (on = _on) =>
       window.getComputedStyle(on).getPropertyValue(name);
 

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Standalone Images
 // @namespace   mayhem
-// @version     1.2.438
+// @version     1.2.445
 // @author      flowsINtomAyHeM
 // @downloadURL http://localhost:3333/vm/standaloneImage.user.js
 // @match       *://*/*
@@ -136,16 +136,17 @@ const initImage = ({
   });
 
   const onloadImg = (image) => {
-    let naturalw = setRegisteredCSSProperty({
+    const naturalw = setRegisteredCSSProperty({
       name: 'naturalw',
       value: image.naturalWidth,
     });
-    canvasOriginal.setAttribute('width', naturalw.value);
-    let naturalh = setRegisteredCSSProperty({
+    const naturalh = setRegisteredCSSProperty({
       name: 'naturalh',
       value: image.naturalHeight,
     });
-    canvasOriginal.setAttribute('width', naturalh.value);
+
+    canvasOriginal.setAttribute('width', naturalw.value);
+    canvasOriginal.setAttribute('height', naturalh.value);
 
     const ctx = canvasOriginal.getContext('2d');
     ctx.drawImage(image, 0, 0);
@@ -169,8 +170,8 @@ const initImage = ({
       });
 
       /* pixel display size */
-      const pixelw = getRegisteredCSSProperty({ name: 'pixelw' }).value,
-        pixelh = getRegisteredCSSProperty({ name: 'pixelh' }).value;
+      const pixelw = getRegisteredCSSProperty({ name: 'pixelw' }),
+        pixelh = getRegisteredCSSProperty({ name: 'pixelh' });
 
       setRegisteredCSSProperty({
         name: '--picker-zoom-x',
@@ -183,8 +184,8 @@ const initImage = ({
         syntax: '<number>',
       });
 
-      const pickedPxX = Math.round(((clientX - left) / width) * naturalWidth);
-      const pickedPxY = Math.round(((clientY - top) / height) * naturalHeight);
+      const pickedPxX = Math.round(((clientX - left) / width) * naturalw.value);
+      const pickedPxY = Math.round(((clientY - top) / height) * naturalh.value);
 
       setRegisteredCSSProperty({
         name: '--picked-px-x',
@@ -199,8 +200,8 @@ const initImage = ({
 
       const pickerPxW = pickerPxContextX * 2 + 1,
         pickerPxH = pickerPxContextY * 2 + 1,
-        pickerW = (pickerPxW * pickerZoomX) / pixelw,
-        pickerH = (pickerPxH * pickerZoomY) / pixelh;
+        pickerW = (pickerPxW * pickerZoomX) / pixelw.value,
+        pickerH = (pickerPxH * pickerZoomY) / pixelh.value;
 
       setRegisteredCSSProperty({
         name: '--picker-px-w',
@@ -240,18 +241,18 @@ const initImage = ({
         0,
         pickerW,
         pickerH,
-        // pickerPxContextX * pixelw * pickerZoomX,
-        // pickerPxContextY * pixelh * pickerZoomY,
+        // pickerPxContextX * pixelw.value * pickerZoomX,
+        // pickerPxContextY * pixelh.value * pickerZoomY,
       );
       // pickerCtx.drawImage(
       //   canvasOriginal,
       //   Math.min(
       //     Math.max(0, pickedPxX - pickerPxContextX * 0.5),
-      //     naturalWidth - pickerPxContextX,
+      //     naturalw.value - pickerPxContextX,
       //   ),
       //   Math.min(
       //     Math.max(0, pickedPxY - pickerPxContextY * 0.5),
-      //     naturalHeight - pickerPxContextY,
+      //     naturalh.value - pickerPxContextY,
       //   ),
       //   pickerPxContextX,
       //   pickerPxContextY,
@@ -323,7 +324,7 @@ const initImage = ({
 
     canvasOriginal.addEventListener('mousemove', canvasOriginalOnMove, {});
 
-    const isTiny = naturalWidth + naturalHeight < 200;
+    const isTiny = naturalw.value + naturalh.value < 200;
     const isTransparent = firstChild?.classList.contains('transparent');
 
     if (isTiny) {
@@ -558,8 +559,8 @@ const initImage = ({
         clearSelection();
         body.style.setProperty('--selectXstart', 0);
         body.style.setProperty('--selectYstart', 0);
-        body.style.setProperty('--selectXend', naturalWidth);
-        body.style.setProperty('--selectYend', naturalHeight);
+        body.style.setProperty('--selectXend', naturalw.value);
+        body.style.setProperty('--selectYend', naturalh.value);
         body.dataset.selection = '';
       };
       const resumeSelection = ({ target: { classList } }) => {

@@ -539,22 +539,14 @@ body {
   margin: 0;
   overflow: hidden;
 }
-body > img,
-.original > canvas {
-  anchor-name: --anchor-image;
-}
-body > img.hidden {
-  display: none;
-}
-
 li {
   padding: 0;
   margin: 0;
   border: none;
 }
 
-.original {
-  display: contents;
+.hidden {
+  display: none;
 }
 
 .output {
@@ -771,6 +763,11 @@ li {
 /*!{{{1 The main image being previewed */
 body > img,
 .original > canvas {
+  anchor-name: --anchor-image;
+}
+
+body > img,
+.original > canvas {
   text-align: center;
   position: absolute;
   inset: 0;
@@ -802,6 +799,28 @@ body > img,
   height: var(--px-imheight);
   image-rendering: pixelated;
   margin: 0;
+}
+
+.original {
+  display: contents;
+}
+
+:root:has(#tgl_info:checked):has(#tgl_pixfo:checked) .original {
+  cursor: crosshair;
+}
+
+.original .cursor {
+  pointer-events: none;
+  position: absolute;
+  anchor-name: --anchor-cursor;
+  width: 11px;
+  height: 11px;
+  inset: calc(anchor(top) + var(--top) * 1px) auto auto
+    calc(anchor(left) + var(--left) * 1px);
+  position-anchor: --anchor-image;
+  opacity: 1;
+  visibility: visible;
+  z-index: calc(-Infinity);
 }
 
 /*!}}}1 END The main image being previewed */
@@ -1311,7 +1330,9 @@ body[data-selecting] .toggles {
 }
 /*}}}1*/
 
-/*{{{1 Overlay Text Info */
+/*{{{1 Output */
+
+/*{{{2 Overlaid Text Info */
 .output:where(
   .imtopleft,
   .imbottomright,
@@ -1610,24 +1631,7 @@ body[data-selecting] .toggles {
   display: none;
 }
 
-.original .cursor {
-  pointer-events: none;
-  position: absolute;
-  anchor-name: --anchor-cursor;
-  width: 11px;
-  height: 11px;
-  inset: calc(anchor(top) + var(--top) * 1px) auto auto
-    calc(anchor(left) + var(--left) * 1px);
-  position-anchor: --anchor-image;
-  opacity: 1;
-  visibility: visible;
-  z-index: calc(-Infinity);
-}
-
-:root:has(#tgl_info:checked):has(#tgl_pixfo:checked) .original {
-  cursor: crosshair;
-}
-
+/*{{{2 Pixel Picker */
 .picker > canvas {
   visibility: hidden;
   position: absolute;
@@ -1640,24 +1644,79 @@ body[data-selecting] .toggles {
   pointer-events: none;
   position-area: center;
   inset: auto;
-  --height: clamp(100px, 10vh, 200px);
-  --bdw: calc(var(--height) * 0.05);
   outline: 1.5px double var(--cursor-rgba);
   outline-offset: -2.5px;
-  border: 2px ridge #fff3;
-  border-style: double;
+  --height: clamp(100px, 20vh, 200px);
+  --bdw: calc(var(--height) * 0.08);
+  outline-offset: calc(var(--bdw) * -1);
+  border: var(--bdw) ridge #fff3;
+  border-width: calc(var(--bdw) * 0.5) var(--bdw) calc(var(--bdw) * 0.5)
+    var(--bdw);
+  background-attachment: fixed, local, fixed;
   border-color: #fff2 #aaa2 #bbb2 #eee2;
-  border-width: var(--bdw);
-  background-attachment: fixed;
-}
+  padding: calc(var(--bdw) * 0.5) calc(var(--bdw) * 0.25);
+  box-shadow:
+    inset 0 calc(var(--bdw) * 0.25) calc(var(--bdw) * 0.5) 0 #0002,
+    inset 0 calc(var(--bdw) * -0.25) calc(var(--bdw) * 0.5) 0 #0002,
+    calc(var(--bdw) * 0) calc(var(--bdw) * 0) 0 calc(var(--bdw) * 0.1) #0002,
+    calc(var(--bdw) * -0.05) calc(var(--bdw) * -0.05) 0 calc(var(--bdw) * 0)
+      #aaa4,
+    0 0 0 0 #0000;
+  border-style: groove ridge ridge groove;
+  background-position:
+    var(--bgpos),
+    50% 50%,
+    var(--bgpos);
+  background-size: var(--bgsize), cover, var(--bgsize);
+  background-image:
+    var(--bgimage, var(--bgimage-null)),
+    linear-gradient(
+      to right,
+      hsl(from var(--cursor-rgba) h s l / 50%),
+      hsl(from var(--cursor-rgba) h s l / 0%) 30% 70%,
+      hsl(from var(--cursor-rgba) h s l / 50%)
+    ),
+    var(--bgimage, var(--bgimage-null));
+  background-repeat: repeat, no-repeat, repeat;
+  background-origin: border-box;
+  background-clip: border-box, padding-box, content-box;
+  background-blend-mode: normal;
 
+  /*   mask-image: radial-gradient(closest-side circle at center, #ffff calc(100% - var(--bdw) * 0.5), #fff0 100%),
+radial-gradient(closest-side circle at center, #ffff 0%, #ffff 100%);
+  mask-clip: content-box, border-box;
+  mask-origin: padding-box, border-box;
+  mask-size: cover;
+  mask-composite: intersect; */
+}
+.picker > canvas {
+  background-attachment: local, fixed, local, fixed;
+  background-position:
+    50% 50%,
+    var(--bgpos),
+    50% 50%,
+    var(--bgpos);
+  background-size: cover, var(--bgsize), cover, var(--bgsize);
+  background-image:
+    linear-gradient(#2220, #3330), var(--bgimage, var(--bgimage-null)),
+    linear-gradient(
+      to right,
+      hsl(from var(--cursor-rgba) h s l / 50%),
+      hsl(from var(--cursor-rgba) h s l / 0%) 30% 70%,
+      hsl(from var(--cursor-rgba) h s l / 50%)
+    ),
+    var(--bgimage, var(--bgimage-null));
+  background-repeat: no-repeat, repeat, no-repeat, repeat;
+  background-clip: padding-box, border-box, padding-box, content-box;
+}
 :root:has(#tgl_info:checked):has(#tgl_pixfo:checked):has(
     .original > canvas:hover
   )
   :is(.picker, .picker > canvas) {
   visibility: visible;
 }
-/*}}}1*/
+/*}}}2 END Pixel Picker */
+/*}}}1 END Output */
 
 /*{{{1 Selection */
 
@@ -1740,6 +1799,7 @@ body[data-selecting] .toggles {
 }
 .selection:not(:has(> :hover)):hover {
   transition: background 40ms ease 40ms;
+  background-color: #08f3;
 }
 .selection:not(:has(> :hover)) {
   transition: background 120ms ease 60ms;
@@ -1747,9 +1807,6 @@ body[data-selecting] .toggles {
 
 :is([data-selection], [data-selecting]) :is(.selection, .selection > .handle) {
   visibility: visible;
-}
-.selection:not(:has(> :hover)):hover {
-  background-color: #08f3;
 }
 :is([data-selection], [data-selecting])
   :is(.selection:hover:not(:has(> :hover)) > handle)::before {
@@ -1778,9 +1835,6 @@ body[data-selecting] .toggles {
     inset 0 0 2px 0 #000;
   border: 0.5px solid #fff;
   background-color: #0aa;
-}
-.selection > .handle:hover {
-  transform: scale(1.2);
 }
 .selection > .handle:hover {
   transform: scale(1);
@@ -1890,8 +1944,6 @@ body[data-selecting] .toggles {
   transition:
     --anispeed 10s linear 120ms,
     background 120ms ease 60ms;
-}
-.selection:hover:not(:has(> :hover)) > .handle::before {
   visibility: hidden;
 }
 
@@ -2114,19 +2166,10 @@ body[data-selecting] .toggles {
       var(--scl) var(--xoff) calc(var(--xoff) + var(--bgs2)),
       var(--scd) calc(var(--xoff) + var(--bgs2)) calc(var(--xoff) + var(--bgs))
     );
-  animation: forwards ants infinite 300ms linear;
   --bgs2: calc(var(--bgs) * 0.5);
-  --bgs: 4px;
   --xoff: var(--off);
   --yoff: var(--off);
-  --off: 14px;
-  --scl: #fff;
-  --scd: #000;
 
-  animation-play-state: running;
-}
-
-.ants::before {
   animation: forwards ants infinite calc(var(--anispeed) * 1ms) linear;
   --bgs: calc(var(--length-ant) + var(--length-gap));
   --off: calc(var(--bgs) * var(--animated-offset));
@@ -2168,43 +2211,11 @@ body[data-selecting] .toggles {
 /*!{{{1 Preview for pixeldata canvas transformations */
 
 body > img:nth-of-type(n + 2) {
-  margin: 0;
   top: var(--px-imtop);
   left: var(--px-imright);
-  width: calc(var(--px-imwidth) / 5);
-  height: calc(var(--px-imheight) / 5);
-  image-rendering: pixelated;
-  anchor-name: --anchor-preview;
-  position: fixed;
   position-anchor: --anchor-image;
-  inset: anchor(--anchor-image top) auto auto anchor(--anchor-image right);
   --anchor-scope: --anchor-preview;
-}
-
-body > img:nth-of-type(n + 3) {
-  inset: calc(anchor(--anchor-preview bottom) + var(--offset))
-    anchor(--anchor-preview right) auto auto;
   anchor-name: --anchor-preview;
-  anchor-scope: unset;
-}
-
-body > img:nth-of-type(n + 2) {
-  width: calc(
-    anchor-size(--anchor-image width, var(--px-imwidth)) * var(--scale)
-  );
-  height: calc(
-    anchor-size(--anchor-image height, var(--px-imheight)) * var(--scale)
-  );
-  anchor-name: --anchor-preview;
-  inset: anchor(--anchor-image top, var(--px-imtop)) auto auto
-    calc(anchor(--anchor-image right, var(--px-imright)) + var(--offset));
-  --scale: 0.2;
-  --offset: 4px;
-  filter: drop-shadow(0.2px 0 0 #000) drop-shadow(-0.2px 0 0 #fff)
-    drop-shadow(0 0.2px 0 #000) drop-shadow(0 -0.2px 0 #fff);
-}
-
-body > img:nth-of-type(n + 2) {
   margin: 0;
   width: calc(
     anchor-size(--anchor-image width, var(--px-imwidth)) * var(--scale)
@@ -2271,7 +2282,7 @@ body > img:nth-of-type(n + 3) {
   inherits: true;
   initial-value: 0;
 }
-/*! ...this is the vertical offset to adjust by*/
+/*! ...this is the vertical offset to adjust by */
 @property --scaledpx-offset-y {
   syntax: '<integer>';
   inherits: true;
@@ -2344,7 +2355,7 @@ img.transparent ~ .original > canvas {
 }
 
 /* outline around image */
-:root:has(#tgl_outl:checked):has(#tgl_sun:not(:checked))
+:root:has(#tgl_outl:checked):not(:has(#tgl_sun:checked))
   :where(img.transparent, img.transparent ~ .original > canvas) {
   --img-olcolor: var(--color-image-ol-dark);
 }
@@ -2353,14 +2364,14 @@ img.transparent ~ .original > canvas {
   --img-olcolor: var(--color-image-ol-bright);
 }
 
-:root:has(#tgl_sun:not(:checked)) {
+:root:not(:has(#tgl_sun:checked)) {
   --color-hatch1: var(--color-hatch-dark1);
   --color-hatch2: var(--color-hatch-dark2);
   --bgimage-fade: var(--bgimage-fade-dark, var(--bgimage-null));
   --bgcolor: var(--bgcolor-dark);
   --color: var(--color-dark);
 }
-:root:has(#tgl_sun:not(:checked))
+:root:not(:has(#tgl_sun:checked))
   :where(img.transparent, img.transparent ~ .original > canvas) {
   --img-bgcolor: var(--color-image-bg-dark);
   --img-bshadow: var(--bshadow-outline-dark);
@@ -2388,7 +2399,7 @@ img.transparent ~ .original > canvas {
     var(--color-hatch2) 90deg 180deg
   );
 }
-:root:has(#tgl_hatch:checked):has(#tgl_pix:not(:checked)) {
+:root:has(#tgl_hatch:checked):not(:has(#tgl_pix:checked)) {
   --bgsizeX-hatch: clamp(
     round(nearest, 10px, 1%),
     round(nearest, 2vmax, 1%),
@@ -2413,68 +2424,3 @@ img.transparent ~ .original > canvas {
   --bgposY-hatch: top var(--px-imtop);
 }
 /*!}}}1 END Hatched background pixel alignment */
-
-.picker > canvas {
-  --height: clamp(100px, 20vh, 200px);
-  --bdw: calc(var(--height) * 0.08);
-  outline-offset: calc(var(--bdw) * -1);
-  border: var(--bdw) ridge #fff3;
-  border-width: calc(var(--bdw) * 0.5) var(--bdw) calc(var(--bdw) * 0.5)
-    var(--bdw);
-  background-attachment: fixed, local, fixed;
-  border-color: #fff2 #aaa2 #bbb2 #eee2;
-  padding: calc(var(--bdw) * 0.5) calc(var(--bdw) * 0.25);
-  box-shadow:
-    inset 0 calc(var(--bdw) * 0.25) calc(var(--bdw) * 0.5) 0 #0002,
-    inset 0 calc(var(--bdw) * -0.25) calc(var(--bdw) * 0.5) 0 #0002,
-    calc(var(--bdw) * 0) calc(var(--bdw) * 0) 0 calc(var(--bdw) * 0.1) #0002,
-    calc(var(--bdw) * -0.05) calc(var(--bdw) * -0.05) 0 calc(var(--bdw) * 0)
-      #aaa4,
-    0 0 0 0 #0000;
-  border-style: groove ridge ridge groove;
-  background-position:
-    var(--bgpos),
-    50% 50%,
-    var(--bgpos);
-  background-size: var(--bgsize), cover, var(--bgsize);
-  background-image:
-    var(--bgimage, var(--bgimage-null)),
-    linear-gradient(
-      to right,
-      hsl(from var(--cursor-rgba) h s l / 50%),
-      hsl(from var(--cursor-rgba) h s l / 0%) 30% 70%,
-      hsl(from var(--cursor-rgba) h s l / 50%)
-    ),
-    var(--bgimage, var(--bgimage-null));
-  background-repeat: repeat, no-repeat, repeat;
-  background-origin: border-box;
-  background-clip: border-box, padding-box, content-box;
-  background-blend-mode: normal;
-
-  /*   mask-image: radial-gradient(closest-side circle at center, #ffff calc(100% - var(--bdw) * 0.5), #fff0 100%),
-radial-gradient(closest-side circle at center, #ffff 0%, #ffff 100%);
-  mask-clip: content-box, border-box;
-  mask-origin: padding-box, border-box;
-  mask-size: cover;
-  mask-composite: intersect; */
-}
-.picker > canvas {
-  background-attachment: local, fixed, local, fixed;
-  background-position:
-    50% 50%,
-    var(--bgpos),
-    50% 50%,
-    var(--bgpos);
-  background-size: cover, var(--bgsize), cover, var(--bgsize);
-  background-image:
-    linear-gradient(#2220, #3330), var(--bgimage, var(--bgimage-null)),
-    linear-gradient(
-      to right,
-      hsl(from var(--cursor-rgba) h s l / 50%),
-      hsl(from var(--cursor-rgba) h s l / 0%) 30% 70%,
-      hsl(from var(--cursor-rgba) h s l / 50%)
-    ),
-    var(--bgimage, var(--bgimage-null));
-  background-repeat: no-repeat, repeat, no-repeat, repeat;
-  background-clip: padding-box, border-box, padding-box, content-box;
-}

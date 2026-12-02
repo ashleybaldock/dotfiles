@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Standalone Images
 // @namespace   mayhem
-// @version     1.2.445
+// @version     1.2.447
 // @author      flowsINtomAyHeM
 // @downloadURL http://localhost:3333/vm/standaloneImage.user.js
 // @match       *://*/*
@@ -200,8 +200,8 @@ const initImage = ({
 
       const pickerPxW = pickerPxContextX * 2 + 1,
         pickerPxH = pickerPxContextY * 2 + 1,
-        pickerW = (pickerPxW * pickerZoomX) / pixelw.value,
-        pickerH = (pickerPxH * pickerZoomY) / pixelh.value;
+        pickerW = pickerPxW * pixelh.value,
+        pickerH = pickerPxH * pixelh.value;
 
       setRegisteredCSSProperty({
         name: '--picker-px-w',
@@ -241,26 +241,7 @@ const initImage = ({
         0,
         pickerW,
         pickerH,
-        // pickerPxContextX * pixelw.value * pickerZoomX,
-        // pickerPxContextY * pixelh.value * pickerZoomY,
       );
-      // pickerCtx.drawImage(
-      //   canvasOriginal,
-      //   Math.min(
-      //     Math.max(0, pickedPxX - pickerPxContextX * 0.5),
-      //     naturalw.value - pickerPxContextX,
-      //   ),
-      //   Math.min(
-      //     Math.max(0, pickedPxY - pickerPxContextY * 0.5),
-      //     naturalh.value - pickerPxContextY,
-      //   ),
-      //   pickerPxContextX,
-      //   pickerPxContextY,
-      //   0,
-      //   0,
-      //   pickerPxContextX * pickerZoomX,
-      //   pickerPxContextY * pickerZoomY,
-      // );
 
       const ctx = canvasOriginal.getContext('2d');
       const pixel = ctx.getImageData(pickedPxX, pickedPxY, 1, 1);
@@ -414,7 +395,6 @@ const initImage = ({
       selecting: addToggle({
         to,
         id: 'tgl_select',
-        class: 'tgl select',
         textContent: 'select',
         checked: false,
       }),
@@ -427,7 +407,6 @@ const initImage = ({
       showOverlayInfo: addToggle({
         to,
         id: 'tgl_info',
-        class: 'tgl info',
         textContent: 'overlay',
         checked: true,
       }),
@@ -453,14 +432,12 @@ const initImage = ({
       pixelDetect: addToggle({
         to,
         id: 'tgl_pxsize',
-        class: 'tgl pxsize',
         textContent: 'px size',
         checked: isTiny,
       }),
       lightDark: addToggle({
         to,
         id: 'tgl_sun',
-        class: 'tgl sun',
         textContent: 'light',
         checked: false,
       }),
@@ -485,7 +462,6 @@ const initImage = ({
       debug: addToggle({
         to,
         id: 'tgl_dbg',
-        class: 'tgl dbg',
         textContent: 'debug',
         checked: false,
       }),

@@ -775,7 +775,9 @@ body > img,
 }
 /**
    * classes set by the browser to describe the image:
+   *  .shrinkToFit
    *  .overflowingVertical  (zoomed in)
+   *  .overflowingHorizontalOnly
    *  .transparent          (background)
    */
 .overflowingVertical {

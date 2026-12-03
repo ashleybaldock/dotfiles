@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          Utils for Userscripts
 // @namespace     mayhem
-// @version       1.1.324
+// @version       1.1.327
 // @author        flowsINtomAyHeM
 // @downloadURL   http://localhost:3333/vm/util.user.js
 // @exclude-match *
@@ -214,23 +214,38 @@ const {
     inherits = false,
     initialValue = 'none',
   }) => {
-    const property = {
-      name: prefixedNames(_name).name,
-      syntax,
-      inherits,
-      initialValue,
-    };
-    if (!registeredCSSProps.has(property.name)) {
+    const { name, s_name } = prefixedNames(_name);
+
+    if (!registeredCSSProps.has(name)) {
       try {
         window.CSS.registerProperty(property);
-        registeredCSSProps.add(name, property);
+        registeredCSSProps.add(
+          name,
+          propertyWrapper({
+            name,
+            added: true,
+            syntax,
+            inherits,
+            initialValue,
+          }),
+        );
       } catch (InvalidModificationError) {
         console.warn(
           `addRegisteredCSSProperty: attempt to redefine property '${property.name}' failed`,
         );
+        registeredCSSProps.add(
+          name,
+          propertyWrapper({
+            name,
+            added: false,
+            syntax,
+            inherits,
+            initialValue,
+          }),
+        );
       }
     }
-    return propertyWrapper(property);
+    return registeredCSSProps.get(name);
   };
 
   const setRegisteredCSSProperty = ({
@@ -256,14 +271,15 @@ const {
     return propertyWrapper({ _name, on });
   };
 
-  const getRegisteredCSSProperty = ({
-    on = document.documentElement,
-    name: _name,
-  }) => propertyWrapper({ ...prefixedNames(_name), on });
+  const getRegisteredCSSProperty = ({ on = document.documentElement, name }) =>
+    registeredCSSProps.get(prefixedNames(name));
 
   const propertyWrapper = ({
     name: _name,
     on: _on = document.documentElement,
+    syntax,
+    inherits,
+    initialValue,
   }) => {
     const { name, s_name } = prefixedNames(_name);
 
@@ -287,11 +303,11 @@ const {
         return registeredCSSProps.get(name)?.syntax;
       },
 
-      set: ({ value: newValue, on = _on }) => {
+      set: (newValue, { on = _on } = {}) => {
         setRegisteredCSSProperty({ name, value: newValue, on });
         return this;
       },
-      get: ({ on = _on }) => {
+      get: ({ on = _on } = {}) => {
         return getRegisteredCSSPropertyValue(on);
       },
     };

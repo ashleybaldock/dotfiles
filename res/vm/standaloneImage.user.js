@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Standalone Images
 // @namespace   mayhem
-// @version     1.2.447
+// @version     1.2.450
 // @author      flowsINtomAyHeM
 // @downloadURL http://localhost:3333/vm/standaloneImage.user.js
 // @match       *://*/*
@@ -146,6 +146,7 @@ const initImage = ({
     });
 
     canvasOriginal.setAttribute('width', naturalw.value);
+    canvasOriginal.setAttribute('width', `${naturalw.get()}`);
     canvasOriginal.setAttribute('height', naturalh.value);
 
     const ctx = canvasOriginal.getContext('2d');

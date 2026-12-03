@@ -8,22 +8,59 @@ let g:mayhem_autoloaded_echo = 1
 "     $VIMHOME/plugin/echo.vim
 "
 
+"
+" echos args, joined with a space
+"
+" returns the first argument unchanged, to allow chaining
+"
+" e.g.:
+"
+"   getcellwidths()
+"   \->echo#echo()
+"   \->filter({i,v -> v[0] < 256})
+"
+function! echo#echo(...) abort
+  exec 'echo ''' .. flattennew(a:000, 1)->join(' ') .. ''''
+  return a:1
+endfunc
+
+"
 function! echo#format(group, ...) abort
   return [
         \ 'echoh ' .. a:group,
-        \ 'echon ''' .. flattennew(a:000)->join(' ') .. '''',
+        \ 'echon ''' .. flattennew(a:000, 1)->join(' ') .. '''',
         \ 'echoh None',
         \ ]->join(' | ')
 endfunc
 
 "
-" Returns a function that formats echo commands with the given highlight group
+" Bind a highlighting group to echo#format
 "
 function! echo#with(group) abort
   return function('echo#format', [a:group])
 endfunc
 "
-" Returns a function that formats echo commands with the given highlight group
+" Bind both a highlighting group and a line of text to echo#format,
+" useful for repeated text (e.g. separators)
+"
+" e.g.
+"
+"   let sep = echo#memo('Special', '~~~')
+"
+"   exec sep()
+"
+"   -> '~~~'
+"
+" Additional arguments will be appended as usual
+"
+" e.g.
+"
+"   let sep = echo#memo('Special', '~~~')
+"
+"   exec sep('foo')
+"
+"   -> '~~~ foo'
+"
 "
 function! echo#memo(group, str) abort
   return function('echo#format', [a:group, a:str])

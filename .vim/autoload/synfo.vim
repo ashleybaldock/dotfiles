@@ -719,7 +719,8 @@ function! s:renderRegion(len) abort
   if (a:len == 1)
     return '◆'
   else
-    return '◥' .. repeat('■', a:len - 2) .. '◤'
+    return '◢' .. repeat('■', a:len - 2) .. '◣'
+    " return '◥' .. repeat('■', a:len - 2) .. '◤'
   endif
 endfunc
 

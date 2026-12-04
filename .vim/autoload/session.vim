@@ -35,15 +35,16 @@ endfunc
 
 let s:match_command = '^S\%[ession]'
 
+
 " '\(c\%[reate]\|l\%[oad]\|l\%[ist]\|p\%[ause]\|r\%[esume]\|d\%[elete]\|i\%[nfo]\)'
-let s:match_part_subcommand = '\(' .. 
-      \keys(s:subcommands)->mapnew({i, k -> k[0] .. '\%[' .. k[1:-1] .. ']'})
-      \->join('\|') .. '\)'
+"
+" TODO: determine minimum unique prefix automatically
+let s:match_part_subcommand = 
+      \ keys(s:subcommands)->re#list2optional()
 
 " '\(create\|load\|list\|pause\|resume\|delete\|info\)'
-let s:match_full_subcommand = '\(' .. 
-      \keys(s:subcommands)->mapnew({i, k -> k})
-      \->join('\|') .. '\)'
+let s:match_full_subcommand = 
+      \ keys(s:subcommands)->re#list2branches()
 
 " e.g. 'create ^Minfo ^MList ^Mload ^Mpause ^Mresume ^Mdelete^M '
 let s:subcommand_completion = keys(s:subcommands)->join(" \n")

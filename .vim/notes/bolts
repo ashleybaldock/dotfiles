@@ -173,7 +173,7 @@ m10 14mm                 20    30
 
 
 
-          silicon tube
+          silicone tube
  ┍━━━━┯━━━━━━━━━━━━━━━━━━━━━━━━┑
  │ ID │    wall thickness      │
  │────┼────────────────────────│
@@ -187,7 +187,81 @@ m10 14mm                 20    30
  │ 6  │     │ ⁶ᐟ8 │     │ ⁶ᐟ10 │
  └────┴────────────────────────┘
 
+ID   │ OD  │ wall
+  .5 │ 1   │  .25 
+ 1   │ 2   │  .5 
+ 1   │ 3   │ 1   
+ 1.5 │ 3.5 │ 1   
+ 2   │ 3   │  .5 
+ 2   │ 4   │ 1   
+ 2   │ 5   │ 1.5 
+ 2.5 │ 4   │  .75 
+ 2.5 │ 5   │ 1.25 
+ 3   │ 4   │  .5 
+ 3   │ 5   │ 1   
+ 3   │ 6   │ 1.5 
+ 3   │ 7   │ 2   
+ 4   │ 5   │  .5 
+ 4   │ 6   │ 1   
+ 4   │ 7   │ 1.5 
+ 4   │ 8   │ 2   
+ 4   │ 10  │ 3   
+ 5   │ 6   │  .5 
+ 5   │ 7   │ 1   
+ 5   │ 8   │ 1.5 
+ 5   │ 9   │ 2   
+ 5   │ 10  │ 2.5 
+ 6   │ 8   │ 1   
+ 6   │ 9   │ 1.5 
+ 6   │ 10  │ 2   
+ 6   │ 12  │ 3   
+ 7   │ 9   │ 1   
+ 7   │ 10  │ 1.5 
+ 7   │ 11  │ 2   
+ 8   │ 10  │ 1   
+ 8   │ 11  │ 1.5 
+ 8   │ 12  │ 2   
+ 8   │ 14  │ 3   
+ 9   │ 12  │ 1.5 
+ 9   │ 13  │ 2   
+ 10  │ 12  │ 1   
+ 10  │ 13  │ 1.5 
+ 10  │ 14  │ 2   
+ 10  │ 16  │ 3   
+ 11  │ 14  │ 1.5 
+ 12  │ 16  │ 2   
+ 12  │ 18  │ 3   
+ 13  │ 16  │ 1.5 
+ 14  │ 18  │ 2   
+ 15  │ 20  │ 2.5 
+ 16  │ 20  │ 2   
+ 16  │ 21  │ 2.5 
+ 16  │ 25  │ 4.5 
+ 18  │ 24  │ 3   
+ 18  │ 25  │ 3.5 
+ 19  │ 25  │ 3   
+ 20  │ 24  │ 2   
+ 20  │ 26  │ 3   
+ 20  │ 28  │ 4   
+ 22  │ 26  │ 2   
+ 23  │ 27  │ 2   
+ 25  │ 31  │ 3   
+ "
 
+
+ silicone o-ring
+
+5mm
+"SelectselectedOD 18mm ID 8mm OD 17mm ID 7mm OD 20mm ID 10mm OD 19mm ID 9mm OD 16mm ID 6mm OD 38mm ID 28mm OD 36mm ID 26mm OD 42mm ID 32mm OD 40mm ID 30mm OD 32mm ID 22mm OD 30mm ID 20mm OD 35mm ID 25mm OD 34mm ID 24mm OD 26mm ID 16mm OD 25mm ID 15mm OD 28mm ID 18mm OD 27mm ID 17mm OD 22mm ID 12mm OD 21mm ID 11mm OD 24mm ID 14mm OD 23mm ID 13mm OD 72mm ID 62mm OD 70mm ID 60mm OD 80mm ID 70mm OD 75mm ID 65mm OD 62mm ID 52mm OD 60mm ID 50mm OD 68mm ID 58mm OD 65mm ID 55mm OD 55mm ID 45mm OD 52mm ID 42mm OD 58mm ID 48mm OD 56mm ID 46mm OD 46mm ID 36mm OD 45mm ID 35mm OD 50mm ID 40mm OD 48mm ID 38mm OD 140mm ID 130mm OD 130mm ID 120mm OD 150mm ID 140mm OD 90mm ID 80mm OD 85mm ID 75mm OD 120mm ID 110mm OD 100mm ID 90mm "
+
+4mm
+"SelectselectedOD 78mm ID 70mm OD 75mm ID 67mm OD 80mm ID 72mm OD 68mm ID 60mm OD 66mm ID 58mm OD 72mm ID 64mm OD 70mm ID 62mm OD 62mm ID 54mm OD 60mm ID 52mm OD 65mm ID 57mm OD 63mm ID 55mm OD 21mm ID 13mm OD 20mm ID 12mm OD 23mm ID 15mm OD 22mm ID 14mm OD 17mm ID 9mm OD 16mm ID 8mm OD 19mm ID 11mm OD 18mm ID 10mm OD 12mm ID 4mm OD 15mm ID 7mm OD 14mm ID 6mm OD 37mm ID 29mm OD 36mm ID 28mm OD 39mm ID 31mm OD 38mm ID 30mm OD 33mm ID 25mm OD 32mm ID 24mm OD 35mm ID 27mm OD 34mm ID 26mm OD 29mm ID 21mm OD 28mm ID 20mm OD 31mm ID 23mm OD 30mm ID 22mm OD 25mm ID 17mm OD 24mm ID 16mm OD 27mm ID 19mm OD 26mm ID 18mm OD 55mm ID 47mm OD 54mm ID 46mm OD 58mm ID 50mm OD 56mm ID 48mm OD 49mm ID 41mm OD 48mm ID 40mm OD 52mm ID 44mm OD 50mm ID 42mm OD 45mm ID 37mm OD 44mm ID 36mm OD 47mm ID 39mm OD 46mm ID 38mm OD 41mm ID 33mm OD 40mm ID 32mm OD 43mm ID 35mm OD 42mm ID 34mm "
+
+3mm
+"SelectselectedOD 19mm ID 13mm OD 18mm ID 12mm OD 21mm ID 15mm OD 20mm ID 14mm OD 15mm ID 9mm OD 14mm ID 8mm OD 17mm ID 11mm OD 16mm ID 10mm OD 11mm ID 5mm OD 10mm ID 4mm OD 13mm ID 7mm OD 12mm ID 6mm OD 35mm ID 29mm OD 34mm ID 28mm OD 37mm ID 31mm OD 36mm ID 30mm OD 31mm ID 25mm OD 30mm ID 24mm OD 33mm ID 27mm OD 32mm ID 26mm OD 27mm ID 21mm OD 26mm ID 20mm OD 29mm ID 23mm OD 28mm ID 22mm OD 23mm ID 17mm OD 22mm ID 16mm OD 25mm ID 19mm OD 24mm ID 18mm OD 60mm ID 54mm OD 58mm ID 52mm OD 75mm ID 69mm OD 70mm ID 64mm OD 47mm ID 41mm OD 46mm ID 40mm OD 55mm ID 49mm OD 48mm ID 42mm OD 43mm ID 37mm OD 42mm ID 36mm OD 45mm ID 39mm OD 44mm ID 38mm OD 39mm ID 33mm OD 38mm ID 32mm OD 41mm ID 35mm OD 40mm ID 34mm OD 100mm ID 94mm OD 85mm ID 79mm OD 80mm ID 74mm OD 95mm ID 89mm OD 90mm ID 84mm "
+
+2mm
+"SelectselectedOD 42mm ID 38mm OD 41mm ID 37mm OD 44mm ID 40mm OD 43mm ID 39mm OD 38mm ID 34mm OD 37mm ID 33mm OD 40mm ID 36mm OD 39mm ID 35mm OD 34mm ID 30mm OD 33mm ID 29mm OD 36mm ID 32mm OD 35mm ID 31mm OD 30mm ID 26mm OD 29mm ID 25mm OD 32mm ID 28mm OD 31mm ID 27mm OD 68mm ID 64mm OD 66mm ID 62mm OD 72mm ID 68mm OD 70mm ID 66mm OD 60mm ID 56mm OD 58mm ID 54mm OD 65mm ID 61mm OD 62mm ID 58mm OD 54mm ID 50mm OD 52mm ID 48mm OD 56mm ID 52mm OD 55mm ID 51mm OD 48mm ID 44mm OD 45mm ID 41mm OD 50mm ID 46mm OD 49mm ID 45mm OD 80mm ID 76mm OD 75mm ID 71mm OD 90mm ID 86mm OD 85mm ID 81mm OD 9mm ID 5mm OD 8mm ID 4mm OD 11mm ID 7mm OD 10mm ID 6mm OD 5mm ID 1mm OD 7mm ID 3mm OD 6mm ID 2mm OD 26mm ID 22mm OD 25mm ID 21mm OD 28mm ID 24mm OD 27mm ID 23mm OD 22mm ID 18mm OD 21mm ID 17mm OD 24mm ID 20mm OD 23mm ID 19mm OD 18mm ID 14mm OD 16mm ID 12mm OD 20mm ID 16mm OD 19mm ID 15mm OD 13mm ID 9mm OD 12mm ID 8mm OD 15mm ID 11mm OD 14mm ID 10mm "
 
 
  │╴╴╴╴╴╴╴╴╴┤╴╴╴╴╴╴╴╴╴╴┤╴╴╴╴╴╴╴╴╴╴┤

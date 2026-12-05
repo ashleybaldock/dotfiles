@@ -17,6 +17,28 @@ function! table#transpose(sep='	') range abort
 
 endfunc
 
+"
+" add column (wall thickness)
+"
+" '<,'>s/\(\d*\.\?\d\+\)\D\+\(\d*\.\?\d\+\)/\=join([submatch(1), submatch(2), (submatch(2)->str2float() - submatch(1)->str2float()) * 0.5], ' │ ')/
+
+"
+" align based on column separator
+"
+" '<,'>s/│/            \0/g
+" (then <<)
+
+"
+" strip trailing 0s after decimal '.000'/'.100' (replace with whitespace)
+" e.g. | 1.0 | 2.0 | -> | 1   | 2   |
+"
+" '<,'>s/\(\d\+\)\(\.\%(\d*[1-9]\)\?0\+\ze\_D\)/\=join([submatch(1), repeat(' ', submatch(2)->len())], '')/g
+
+"
+" strip leading '0'(s) (replace with whitespace)
+" e.g. | 1.0 | 2.0 | -> | 1   | 2   |
+"
+" '<,'>s/\(0\+\)\(\%([1-9]\d*\)\?\.\d\+\)/\=join([repeat(' ', submatch(1)->len()), submatch(2)], '')/g
 
 " TODO
 " sort table

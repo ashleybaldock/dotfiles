@@ -25,12 +25,19 @@ function! echo#echo(...) abort
 endfunc
 
 "
+" [[group, ...items], ...]
+"
+function! echo#formatlist(...) abort
+  return mapnew(a:000, {i, v -> [
+        \ 'echoh ' .. v[0],
+        \ 'echon ''' .. flattennew([v[1]])->join(' ') .. '''',
+        \]})
+        \->add('echoh None')
+        \->join('|')
+endfunc
+
 function! echo#format(group, ...) abort
-  return [
-        \ 'echoh ' .. a:group,
-        \ 'echon ''' .. flattennew(a:000, 1)->join(' ') .. '''',
-        \ 'echoh None',
-        \ ]->join(' | ')
+  return echo#formatlist([a:group, a:000])
 endfunc
 
 "

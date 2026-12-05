@@ -16,14 +16,16 @@ let g:mayhem_autoloaded_re = 1
 function! re#list2branches(items) abort
   return [
       \ '\(', 
-      \ keys(a:items)->join('\|'),
+      \ join(a:items, '\|'),
       \ '\)',
       \]->join('')
 endfunc
 
 function! re#list2optional(items) abort
+  return [
       \ '\(', 
-      \  ->mapnew({i, k -> k[0] .. '\%[' .. k[1:-1] .. ']'})
+      \  mapnew(a:items, {i, k -> k[0] .. '\%[' .. k[1:-1] .. ']'})
       \  ->join('\|'),
       \ '\)',
       \]->join('')
+endfunc

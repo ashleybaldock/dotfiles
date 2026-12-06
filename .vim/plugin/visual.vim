@@ -201,14 +201,14 @@ function s:VisualBlockOutline() abort
         \},
         \#{
         \ name: s:prefix .. 'top_cur-1',
-        \ text: '⏶⏷',
+        \ text: '◢◣',
         \ linehl: 'SgVisLine',
         \ numhl: 'SgVisLineLnrA',
         \ texthl: 'SgVisBody',
         \},
         \#{
         \ name: s:prefix .. 'top_cur',
-        \ text: '⏶⏷',
+        \ text: '◥◤',
         \ texthl: 'SgVisBody',
         \},
         \#{
@@ -237,7 +237,7 @@ function s:VisualBlockOutline() abort
         \},
         \#{
         \ name: s:prefix .. 'bot_cur',
-        \ text: '__',
+        \ text: '◢◣',
         \ linehl: 'SgVisLine',
         \ numhl: 'SgVisLineLnrB',
         \ texthl: 'SgVisBody',
@@ -270,8 +270,10 @@ function s:VisualBlockOutline() abort
         call sign_place(0, s:group, s:prefix .. 'above',
             \ bufnr(), #{ lnum: y_win_0, priority: 11 })
       else
-        call sign_place(0, s:group, s:prefix .. 'top' .. '_oth-1',
-            \ bufnr(), #{ lnum: y_oth - 1, priority: 11 })
+        if y_oth > 1
+          call sign_place(0, s:group, s:prefix .. 'top' .. '_oth-1',
+              \ bufnr(), #{ lnum: y_oth - 1, priority: 11 })
+        endif
         call sign_place(0, s:group, s:prefix .. 'top' .. '_oth',
             \ bufnr(), #{ lnum: y_oth, priority: 11 })
       endif
@@ -280,8 +282,10 @@ function s:VisualBlockOutline() abort
       " call sign_place(0, s:group, s:prefix .. 'bot' .. '_cur+1',
       "       \ bufnr(), #{ lnum: y_cur + 1, priority: 101 })
     else
-      call sign_place(0, s:group, s:prefix .. 'top' .. '_cur-1',
-            \ bufnr(), #{ lnum: y_cur - 1, priority: 11 })
+      if y_cur > 1
+        call sign_place(0, s:group, s:prefix .. 'top' .. '_cur-1',
+              \ bufnr(), #{ lnum: y_cur - 1, priority: 11 })
+      endif
       call sign_place(0, s:group, s:prefix .. 'top' .. '_cur',
             \ bufnr(), #{ lnum: y_cur, priority: 11 })
       if y_oth >= y_win_last

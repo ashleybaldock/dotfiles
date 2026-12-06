@@ -179,12 +179,12 @@ m10 14mm                 20    30
  │────┼────────────────────────│
  │    │  .5 │ 1.0 │ 1.5 │ 2.0  │
  │────┼─────┼─────┼─────┼──────│
- │ 1  │ ¹ᐟ2 │ ¹ᐟ3 │     │ ¹ᐟ5  │
- │ 2  │ ²ᐟ3 │ ²ᐟ4 │     │ ²ᐟ6  │
- │ 3  │ ³ᐟ5 │ ³ᐟ5 │ ³ᐟ6 │ ³ᐟ7  │
- │ 4  │ ⁴ᐟ5 │ ⁴ᐟ6 │     │ ⁴ᐟ8  │
- │ 5  │ ⁵ᐟ6 │ ⁵ᐟ7 │     │ ⁵ᐟ9  │
- │ 6  │     │ ⁶ᐟ8 │     │ ⁶ᐟ10 │
+ │ 1  │ ¹ᐟ2 │ ¹⸝3 │     │ ¹ᐟ5  │
+ │ 2  │ ²ᐟ3 │ ²⸝4 │     │ ²ᐟ6  │
+ │ 3  │ ³ᐟ5 │ ³⸝5 │ ³ᐟ6 │ ³ᐟ7  │
+ │ 4  │ ⁴⸜5 │ ⁴⸝6 │     │ ⁴ᐟ8  │
+ │ 5  │ ⁵ᐟ6 │ ⁵⸝7 │     │ ⁵ᐟ9  │
+ │ 6  │     │ ⁶⸝8 │     │ ⁶ᐟ10 │
  └────┴────────────────────────┘
 
 ID   │ OD  │ wall
@@ -246,19 +246,163 @@ ID   │ OD  │ wall
  22  │ 26  │ 2   
  23  │ 27  │ 2   
  25  │ 31  │ 3   
- "
-
 
  silicone o-ring
 
 5mm
-"SelectselectedOD 18mm ID 8mm OD 17mm ID 7mm OD 20mm ID 10mm OD 19mm ID 9mm OD 16mm ID 6mm OD 38mm ID 28mm OD 36mm ID 26mm OD 42mm ID 32mm OD 40mm ID 30mm OD 32mm ID 22mm OD 30mm ID 20mm OD 35mm ID 25mm OD 34mm ID 24mm OD 26mm ID 16mm OD 25mm ID 15mm OD 28mm ID 18mm OD 27mm ID 17mm OD 22mm ID 12mm OD 21mm ID 11mm OD 24mm ID 14mm OD 23mm ID 13mm OD 72mm ID 62mm OD 70mm ID 60mm OD 80mm ID 70mm OD 75mm ID 65mm OD 62mm ID 52mm OD 60mm ID 50mm OD 68mm ID 58mm OD 65mm ID 55mm OD 55mm ID 45mm OD 52mm ID 42mm OD 58mm ID 48mm OD 56mm ID 46mm OD 46mm ID 36mm OD 45mm ID 35mm OD 50mm ID 40mm OD 48mm ID 38mm OD 140mm ID 130mm OD 130mm ID 120mm OD 150mm ID 140mm OD 90mm ID 80mm OD 85mm ID 75mm OD 120mm ID 110mm OD 100mm ID 90mm "
+8 │ 18
+7 │ 17
+10 │ 20
+9 │ 19
+6 │ 16
+28 │ 38
+26 │ 36
+32 │ 42
+30 │ 40
+22 │ 32
+20 │ 30
+25 │ 35
+24 │ 34
+16 │ 26
+15 │ 25
+18 │ 28
+17 │ 27
+12 │ 22
+11 │ 21
+14 │ 24
+13 │ 23
+62 │ 72
+60 │ 70
+70 │ 80
+65 │ 75
+52 │ 62
+50 │ 60
+58 │ 68
+55 │ 65
+45 │ 55
+42 │ 52
+48 │ 58
+46 │ 56
+36 │ 46
+35 │ 45
+40 │ 50
+38 │ 48
+130 │ 140
+120 │ 130
+140 │ 150
+80 │ 90
+75 │ 85
+110 │ 120
+90 │ 100
+
 
 4mm
-"SelectselectedOD 78mm ID 70mm OD 75mm ID 67mm OD 80mm ID 72mm OD 68mm ID 60mm OD 66mm ID 58mm OD 72mm ID 64mm OD 70mm ID 62mm OD 62mm ID 54mm OD 60mm ID 52mm OD 65mm ID 57mm OD 63mm ID 55mm OD 21mm ID 13mm OD 20mm ID 12mm OD 23mm ID 15mm OD 22mm ID 14mm OD 17mm ID 9mm OD 16mm ID 8mm OD 19mm ID 11mm OD 18mm ID 10mm OD 12mm ID 4mm OD 15mm ID 7mm OD 14mm ID 6mm OD 37mm ID 29mm OD 36mm ID 28mm OD 39mm ID 31mm OD 38mm ID 30mm OD 33mm ID 25mm OD 32mm ID 24mm OD 35mm ID 27mm OD 34mm ID 26mm OD 29mm ID 21mm OD 28mm ID 20mm OD 31mm ID 23mm OD 30mm ID 22mm OD 25mm ID 17mm OD 24mm ID 16mm OD 27mm ID 19mm OD 26mm ID 18mm OD 55mm ID 47mm OD 54mm ID 46mm OD 58mm ID 50mm OD 56mm ID 48mm OD 49mm ID 41mm OD 48mm ID 40mm OD 52mm ID 44mm OD 50mm ID 42mm OD 45mm ID 37mm OD 44mm ID 36mm OD 47mm ID 39mm OD 46mm ID 38mm OD 41mm ID 33mm OD 40mm ID 32mm OD 43mm ID 35mm OD 42mm ID 34mm "
+70 │ 78
+67 │ 75
+72 │ 80
+60 │ 68
+58 │ 66
+64 │ 72
+62 │ 70
+54 │ 62
+52 │ 60
+57 │ 65
+55 │ 63
+13 │ 21
+12 │ 20
+15 │ 23
+14 │ 22
+9 │ 17
+8 │ 16
+11 │ 19
+10 │ 18
+4 │ 12
+7 │ 15
+6 │ 14
+29 │ 37
+28 │ 36
+31 │ 39
+30 │ 38
+25 │ 33
+24 │ 32
+27 │ 35
+26 │ 34
+21 │ 29
+20 │ 28
+23 │ 31
+22 │ 30
+17 │ 25
+16 │ 24
+19 │ 27
+18 │ 26
+47 │ 55
+46 │ 54
+50 │ 58
+48 │ 56
+41 │ 49
+40 │ 48
+44 │ 52
+42 │ 50
+37 │ 45
+36 │ 44
+39 │ 47
+38 │ 46
+33 │ 41
+32 │ 40
+35 │ 43
+34 │ 42
+
 
 3mm
-"SelectselectedOD 19mm ID 13mm OD 18mm ID 12mm OD 21mm ID 15mm OD 20mm ID 14mm OD 15mm ID 9mm OD 14mm ID 8mm OD 17mm ID 11mm OD 16mm ID 10mm OD 11mm ID 5mm OD 10mm ID 4mm OD 13mm ID 7mm OD 12mm ID 6mm OD 35mm ID 29mm OD 34mm ID 28mm OD 37mm ID 31mm OD 36mm ID 30mm OD 31mm ID 25mm OD 30mm ID 24mm OD 33mm ID 27mm OD 32mm ID 26mm OD 27mm ID 21mm OD 26mm ID 20mm OD 29mm ID 23mm OD 28mm ID 22mm OD 23mm ID 17mm OD 22mm ID 16mm OD 25mm ID 19mm OD 24mm ID 18mm OD 60mm ID 54mm OD 58mm ID 52mm OD 75mm ID 69mm OD 70mm ID 64mm OD 47mm ID 41mm OD 46mm ID 40mm OD 55mm ID 49mm OD 48mm ID 42mm OD 43mm ID 37mm OD 42mm ID 36mm OD 45mm ID 39mm OD 44mm ID 38mm OD 39mm ID 33mm OD 38mm ID 32mm OD 41mm ID 35mm OD 40mm ID 34mm OD 100mm ID 94mm OD 85mm ID 79mm OD 80mm ID 74mm OD 95mm ID 89mm OD 90mm ID 84mm "
+13 │ 19
+12 │ 18
+15 │ 21
+14 │ 20
+9 │ 15
+8 │ 14
+11 │ 17
+10 │ 16
+5 │ 11
+4 │ 10
+7 │ 13
+6 │ 12
+29 │ 35
+28 │ 34
+31 │ 37
+30 │ 36
+25 │ 31
+24 │ 30
+27 │ 33
+26 │ 32
+21 │ 27
+20 │ 26
+23 │ 29
+22 │ 28
+17 │ 23
+16 │ 22
+19 │ 25
+18 │ 24
+54 │ 60
+52 │ 58
+69 │ 75
+64 │ 70
+41 │ 47
+40 │ 46
+49 │ 55
+42 │ 48
+37 │ 43
+36 │ 42
+39 │ 45
+38 │ 44
+33 │ 39
+32 │ 38
+35 │ 41
+34 │ 40
+94 │ 100
+79 │ 85
+74 │ 80
+89 │ 95
+84 │ 90
 
 2mm
 "SelectselectedOD 42mm ID 38mm OD 41mm ID 37mm OD 44mm ID 40mm OD 43mm ID 39mm OD 38mm ID 34mm OD 37mm ID 33mm OD 40mm ID 36mm OD 39mm ID 35mm OD 34mm ID 30mm OD 33mm ID 29mm OD 36mm ID 32mm OD 35mm ID 31mm OD 30mm ID 26mm OD 29mm ID 25mm OD 32mm ID 28mm OD 31mm ID 27mm OD 68mm ID 64mm OD 66mm ID 62mm OD 72mm ID 68mm OD 70mm ID 66mm OD 60mm ID 56mm OD 58mm ID 54mm OD 65mm ID 61mm OD 62mm ID 58mm OD 54mm ID 50mm OD 52mm ID 48mm OD 56mm ID 52mm OD 55mm ID 51mm OD 48mm ID 44mm OD 45mm ID 41mm OD 50mm ID 46mm OD 49mm ID 45mm OD 80mm ID 76mm OD 75mm ID 71mm OD 90mm ID 86mm OD 85mm ID 81mm OD 9mm ID 5mm OD 8mm ID 4mm OD 11mm ID 7mm OD 10mm ID 6mm OD 5mm ID 1mm OD 7mm ID 3mm OD 6mm ID 2mm OD 26mm ID 22mm OD 25mm ID 21mm OD 28mm ID 24mm OD 27mm ID 23mm OD 22mm ID 18mm OD 21mm ID 17mm OD 24mm ID 20mm OD 23mm ID 19mm OD 18mm ID 14mm OD 16mm ID 12mm OD 20mm ID 16mm OD 19mm ID 15mm OD 13mm ID 9mm OD 12mm ID 8mm OD 15mm ID 11mm OD 14mm ID 10mm "
@@ -296,9 +440,23 @@ ID   │ OD  │ wall
 
 ꛱ ꛱ ꛱‾꛱꛱‾꛱‾꛱ ‾꛱ͣ‾꛱ͤ‾꛱ͥ‾ͦ‾ͧ 
 
-⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉            
-                                
-⁰️¹️²️³️⁴️⁵️⁶️⁷️⁸️⁹️₀️₁️₂️₃️₄️₅️₆️₇️₈️₉️            
+⁰¹²³⁴⁵⁶⁷⁸⁹ ͘  ̣₀₁₂₃₄₅₆₇₈₉   ⁁‸⸰⸌⸍⸜⸝⸋𐩐׳״᛫᛬         
+ᒾ ᑊᐦᐟᐠᐥᣞᐝᐞᣜᣝᣔᘁᑉᔿᕑᓫᣕᓑᐢᑦᒼᐣᐤᙆᙇᙚᐧᣟᕁᕽᐨᐩᕀᙿᙾᐪᗮᕻᒃᒄᣖᖟᓐᓒᣙᕐᔈᓪᖦᒡᒢᣛᣗᣘᒻᒽᔉᔊᔅᔇᣚᔾᣳᣴᣅᔆᑋᕪ
+⁰̲¹̲²̲³̲⁴̲⁵̲⁶̲⁷̲⁸̲⁹̲ ₀̅₁̅₂̅₃̅₄̅₅̅₆̅₇̅₈̅₉̅ ⁰̅¹̅²̅³̅⁴̅⁵̅⁶̅⁷̅⁸̅⁹̅₀̲₁̲₂̲₃̲₄̲₅̲₆̲₇̲₈̲₉̲
+₀̅₁̅₂̅₃̅₄̅₅̅₆̅₇̅₈̅₉̅ ⁰̲¹̲²̲³̲⁴̲⁵̲⁶̲⁷̲⁸̲⁹̲ ⁰̲¹̲²̲³̲⁴̲⁵̲⁶̲⁷̲⁸̲⁹̲ ₀̅₁̅₂̅₃̅₄̅₅̅₆̅₇̅₈̅₉̅
+                      ⁰̲¹̲²̲³̲⁴̲⁵̲⁶̲⁷̲⁸̲⁹̲ ₀̅₁̅₂̅₃̅₄̅₅̅₆̅₇̅₈̅₉̅ 
+
+⁰̵¹̶²⃪³̷⁴̸⁵⃫⁶⃓⁷⃒⁸⃦⁹⃥ ₀₁₂₃₄₅₆₇₈₉            
+⁰⃞ ¹⃞ ²⃞ ³⃞ ⁴⃞ ⁵⃞ ⁶⃞ ⁷⃞ ⁸⃞ ⁹⃞  ₀⃞ ₁⃞ ₂⃞ ₃⃞ ₄⃞ ₅⃞ ₆⃞ ₇⃞ ₈⃞ ₉⃞             
+⁰⃞̲ ¹⃞̲ ²⃞̲ ³⃞̲ ⁴⃞̲ ⁵⃞̲ ⁶⃞̲ ⁷⃞̲ ⁸⃞̲ ⁹⃞̲  ₀⃞̲ ₁⃞̲ ₂⃞̲ ₃⃞̲ ₄⃞̲ ₅⃞̲ ₆⃞̲ ₇⃞̲ ₈⃞̲ ₉⃞̲             
+
+0123456789 0️1️2️3️4️5️6️7️8️9️ 0︎1︎2︎3︎4︎5︎6︎7︎8︎9︎ 
+0⃞ 1⃞ 2⃞ 3⃞ 4⃞ 5⃞ 6⃞ 7⃞ 8⃞ 9⃞  0️⃞    1️⃞   2️⃞ 3️⃞ 4️⃞ 5️⃞ 6️⃞ 7️⃞ 8️⃞ 9️⃞     0︎⃞ 1︎⃞ 2︎⃞ 3︎⃞ 4︎⃞ 5︎⃞ 6︎⃞ 7︎⃞ 8︎⃞ 9︎⃞  
+                     0⃞️    1⃞️   2⃞️ 3⃞️ 4⃞️ 5⃞️ 6⃞️ 7⃞️ 8⃞️ 9⃞️     0⃞︎ 1⃞︎ 2⃞︎ 3⃞︎ 4⃞︎ 5⃞︎ 6⃞︎ 7⃞︎ 8⃞︎ 9⃞︎                                 
+
+⁰️¹️²️³️⁴️⁵️⁶️⁷️⁸️⁹️ ₀️₁️₂️₃️₄️₅️₆️₇️₈️₉️            
+⁰️¹️ᒾ³️⁴️⁵️⁶️⁷️⁸️⁹️ ₀️₁️₂️₃️₄️₅️₆️₇️₈️₉️            
+⁰️⃞ ¹️⃞ ²️⃞ ³️⃞ ⁴️⃞ ⁵️⃞ ⁶️⃞ ⁷️⃞ ⁸️⃞ ⁹️⃞  ₀️⃞ ₁️⃞ ₂️⃞ ₃️⃞ ₄️⃞ ₅️⃞ ₆️⃞ ₇️⃞ ₈️⃞ ₉️⃞             
                                 
 ०𑙐੦𑋰𑓐𑣠𖩠᮰  𝟎𝟘𝟢𝟬𝟶                 
 ⁰¹²³⁴⁵⁶⁷⁸⁹ ₀₁₂₃₄₅₆₇₈₉ ₀₁₂₃₄₅₆₇₈ ₉ ⁰¹²³⁴⁵⁶⁷⁸⁹ 

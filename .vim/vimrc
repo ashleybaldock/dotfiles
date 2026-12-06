@@ -206,16 +206,6 @@ set foldminlines=3
 set cmdheight=1
 set cmdwinheight=10
 
-augroup Cmdline
-  autocmd!
-	autocmd CmdlineChanged [:\/\?] call wildtrigger()
-
-	autocmd CmdlineEnter [:\/\?] set wildmode=noselect:lastused,full
-	autocmd CmdlineEnter [\/\?] set pumheight=8
-
-	autocmd CmdlineLeave [:\/\?] set pumheight=30 wildmode=full
-augroup END
-
 set wildmenu
 set wildmode=full
 set wildoptions=pum

@@ -8,8 +8,17 @@ augroup mayhem_cmdline
 
 	autocmd CmdlineChanged [:\/\?] call wildtrigger()
 
-	autocmd CmdlineEnter [:\/\?] set wildmode=noselect:lastused,full
-	autocmd CmdlineEnter [\/\?] set pumheight=8
+	autocmd CmdlineEnter [:\/\?] {
+    call conf#remember(':/?', '&wildmode')
+    set wildmode=noselect:lastused,full
+  }
+	autocmd CmdlineEnter [\/\?] {
+    call conf#remember(':/?', '&pumheight')
+    set pumheight=8
+  }
 
-	autocmd CmdlineLeave [:\/\?] set pumheight=30 wildmode=full
+	autocmd CmdlineLeave [:\/\?] {
+    set pumheight=30 wildmode=full
+    call conf#restore(':/?')
+  }
 augroup END

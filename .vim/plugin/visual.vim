@@ -305,11 +305,11 @@ endfunc
 " Startup for visual block highlighting
 "
 function s:OnEnterVisualBlock() abort
-  let &mouseshape = Remember('vV^V', '&mouseshape') .. ',v:crosshair'
-  call Remember('^V', '&l:colorcolumn')
-  call Remember('^V', '&l:cursorcolumn')
+  let &mouseshape = conf#remember('vV^V', '&mouseshape') .. ',v:crosshair'
+  call conf#remember('^V', '&l:colorcolumn')
+  call conf#remember('^V', '&l:cursorcolumn')
   let &l:cursorcolumn = 0
-  call Remember('^V', '&l:cursorline')
+  call conf#remember('^V', '&l:cursorline')
   let &l:cursorline = 0
 
   call autocmd_add([
@@ -336,7 +336,7 @@ function s:OnLeaveVisualBlock() abort
 
   call sign_unplace(s:group)
 
-  call Restore('^V')
+  call conf#restore('^V')
 endfunc
 
 call autocmd_add([

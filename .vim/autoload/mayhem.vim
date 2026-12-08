@@ -25,7 +25,7 @@ scriptencoding utf-8
 "
 function! mayhem#doUserAutocmd(name) abort
   if exists('#User#' .. a:name)
-    exec 'doautocmd User ' .. a:name
+    exec 'doautocmd <nomodeline> User ' .. a:name
   endif
 endfunc
 

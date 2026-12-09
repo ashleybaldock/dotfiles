@@ -578,7 +578,7 @@ if has("gui_macvim")
   inoremap <expr> <M-Down>    pumvisible() ? "\<PageDown>\<C-p>\<C-n>" : "\<C-o>:move +1<CR>"
   cnoremap <expr> <M-Down>  wildmenumode() ? "\<PageDown>\<C-p>\<C-n>" : "\<S-down>"
 " ▌️􀆕 􁾴  ▐️ Jump to previous word ╱ PUM: Jump up a level in path, and reselect
-  noremap         <M-Left> <C-Left> 
+  noremap         <M-Left> <C-Left>
   inoremap <expr> <M-Left>    pumvisible() ? "\<Left>" : "\<C-o>b"
   cnoremap <expr> <M-Left>  wildmenumode() ? "\<Left>" : "\<C-Left>"
 " ▌️􀆕 􀆛 ▐️

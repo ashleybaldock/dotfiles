@@ -231,6 +231,8 @@ syn match CommentCmd /\%(^"\s*\)\@<=:\%(.*\n"\s*\\\)*.*$/ contained
       \ contains=CommentStart,CommentCmdPre
 syn match CommentCmdPre /\%(^"\)\@1<=\s*\ze\\/ contained contains=NONE
 
+syn match TrailSpace excludenl /\s\+$/ contains=NONE contained containedin=vimMapRhs 
+
 "
 "{{{1 Highlight definitions
 "
@@ -252,7 +254,9 @@ hi def vimHiAttrStand  guifg=ywnormf gui=standout
 hi def vimHiAttrNoCom  guifg=ywnormf gui=nocombine
 hi def vimHiAttrNONE   guifg=#009999 gui=none
 
-hi VSel guifg=#33aa00 guisp=#ffff00 gui=underdotted
+hi VSel                guifg=#33aa00                guisp=#ffff00 gui=underdotted
+
+hi TrailSpace                         guibg=#ff0000
 
 hi def KeyCombo         guifg=#f9f9f9 guibg=#2255cc
 hi def KeyComboEnds     guifg=bg      guibg=#2255cc

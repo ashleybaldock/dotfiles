@@ -8,10 +8,6 @@ let g:mayhem_autoloaded_highlight = 1
 "   $VIMHOME/plugin/highlight.vim
 "
 
-function! highlight#myNewFunction(...) abort
-
-endfunc
-
 " 
 " Get expanded hl definition for word under cursor
 " e.g.

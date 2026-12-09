@@ -18,7 +18,6 @@ augroup mayhem_cmdline
   }
 
 	autocmd CmdlineLeave [:\/\?] {
-    set pumheight=30 wildmode=full
     call conf#restore(':/?')
   }
 augroup END

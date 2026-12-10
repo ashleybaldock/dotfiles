@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          Utils for Userscripts
 // @namespace     mayhem
-// @version       1.1.327
+// @version       1.1.334
 // @author        flowsINtomAyHeM
 // @downloadURL   http://localhost:3333/vm/util.user.js
 // @exclude-match *
@@ -208,6 +208,91 @@ const {
     return { name, s_name };
   };
 
+  const cssCalcInfinity = (v, u) =>
+    v >= Number.POSITIVE_INFINITY
+      ? `calc(Infinity${u !== undefined ? ` * 1${u}` : ''})`
+      : v <= Number.NEGATIVE_INFINITY
+        ? `calc(-Infinity${u !== undefined ? ` * 1${u}` : ''})`
+        : `${v}${u}`;
+
+  const syntaxFormats = new DefaultedMap(
+    (v) => `${v}`,
+    [
+      '<time>',
+      (v) => `${cssCalcInfinity(v, 'ms')}`,
+      '<integer>',
+      (v) => `${cssCalcInfinity(v.toFixed(1))}`,
+      '<number>',
+      (v) => `${cssCalcInfinity(v)}`,
+    ],
+  );
+
+  const propertyWrapper = ({
+    name: _name,
+    on: _on = document.documentElement,
+    syntax: _syntax,
+    inherits: _inherits,
+    initialValue: _initialValue,
+    asString: _asString = (s) => `${s}`,
+  }) => {
+    const { name, s_name } = prefixedNames(_name);
+
+    const getRegisteredCSSPropertyValue = (on = _on) =>
+      window.getComputedStyle(on).getPropertyValue(name);
+
+    const setRegisteredCSSPropertyValue = ({
+      on = _on,
+      newValue,
+      asString = _asString,
+    }) => {
+      let output = newValue,
+        s_output = `'${asString(newValue)}'`;
+
+      if (syntax === '<string>') {
+        output = quoteUnquoted`${newValue}`;
+        s_output = output;
+      }
+
+      on.style.setProperty(name, output);
+      on.style.setProperty(s_name, s_output);
+    };
+
+    return {
+      get value() {
+        return getRegisteredCSSPropertyValue();
+      },
+      set value(newValue) {
+        setRegisteredCSSPropertyValue({ name, newValue });
+      },
+      get initialValue() {
+        return _initialValue;
+      },
+      get inherits() {
+        return _inherits;
+      },
+      get syntax() {
+        return _syntax;
+      },
+
+      set asString(newValue) {
+        _asString = newValue;
+      },
+
+      set on(newValue) {
+        _on = newValue;
+      },
+
+      set: (newValue, { on = _on } = {}) => {
+        setRegisteredCSSPropertyValue({ name, newValue, on });
+        /* TODO if on differs, return new wrapper */
+        return this;
+      },
+      get: ({ on = _on } = {}) => {
+        return getRegisteredCSSPropertyValue(on);
+      },
+    };
+  };
+
   const addRegisteredCSSProperty = ({
     name: _name,
     syntax = '*',
@@ -248,70 +333,18 @@ const {
     return registeredCSSProps.get(name);
   };
 
-  const setRegisteredCSSProperty = ({
+  /* TODO return on-specific wrapper */
+  const getRegisteredCSSProperty = ({
     on = document.documentElement,
-    name: _name,
-    syntax,
-    value,
-    asString = (s) => `${s}`,
-  }) => {
-    const { name, s_name } = prefixedNames(_name);
+    name,
+    ...args
+  }) =>
+    registeredCSSProps.has(name)
+      ? registeredCSSProps.get(prefixedNames(name))
+      : addRegisteredCSSProperty({ on, name, ...args });
 
-    let output = value,
-      s_output = `'${asString(value)}'`;
-
-    if (syntax === '<string>') {
-      output = quoteUnquoted`${value}`;
-      s_output = output;
-    }
-
-    on.style.setProperty(name, output);
-    on.style.setProperty(s_name, s_output);
-
-    return propertyWrapper({ _name, on });
-  };
-
-  const getRegisteredCSSProperty = ({ on = document.documentElement, name }) =>
-    registeredCSSProps.get(prefixedNames(name));
-
-  const propertyWrapper = ({
-    name: _name,
-    on: _on = document.documentElement,
-    syntax,
-    inherits,
-    initialValue,
-  }) => {
-    const { name, s_name } = prefixedNames(_name);
-
-    const getRegisteredCSSPropertyValue = (on = _on) =>
-      window.getComputedStyle(on).getPropertyValue(name);
-
-    return {
-      get value() {
-        return getRegisteredCSSPropertyValue();
-      },
-      set value(newValue) {
-        setRegisteredCSSProperty({ name, value: newValue });
-      },
-      get initialValue() {
-        return registeredCSSProps.get(name)?.initialValue;
-      },
-      get inherits() {
-        return registeredCSSProps.get(name)?.inherits;
-      },
-      get syntax() {
-        return registeredCSSProps.get(name)?.syntax;
-      },
-
-      set: (newValue, { on = _on } = {}) => {
-        setRegisteredCSSProperty({ name, value: newValue, on });
-        return this;
-      },
-      get: ({ on = _on } = {}) => {
-        return getRegisteredCSSPropertyValue(on);
-      },
-    };
-  };
+  const setRegisteredCSSProperty = (args) =>
+    getRegisteredCSSProperty(args).set(args.value, args);
 
   return {
     /**

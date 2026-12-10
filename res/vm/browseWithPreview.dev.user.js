@@ -1,7 +1,7 @@
 
 // @name        browseWithPreview dev
 // @namespace   mayhem
-// @version     1.0.565
+// @version     1.0.573
 // @author      flowsINtomAyHeM
 // @description File browser with media preview
 // @downloadURL http://localhost:3333/vm/browseWithPreview/browseWithPreview.dev.user.js
@@ -107,7 +107,7 @@ const defaultConfig = {
     tip: 'Max # of media to interleave',
     kindtip: (n) => `Interleave up to ${n} media`,
     cssvar: {
-      name: '--interleave-active-player-count',
+      name: 'interleave-active-player-count',
       syntax: '<integer>',
       inherits: true,
       selector: ':root',
@@ -127,7 +127,7 @@ const defaultConfig = {
     kindtip: (n) =>
       `Show each media for ${n >= 1000 ? `${(n / 1000).toFixed(0)}s` : `${n}ms`}`,
     cssvar: {
-      name: '--interleave-duration-ms',
+      name: 'interleave-duration-ms',
       syntax: '<time>',
       inherits: true,
       selector: ':root',
@@ -145,7 +145,7 @@ const defaultConfig = {
     tip: 'Change media at a fixed rate',
     kindtip: (n) => `Change media ${n} times per minute`,
     cssvar: {
-      name: '--interleave-bpm',
+      name: 'interleave-bpm',
       syntax: '<number>',
       inherits: true,
       selector: ':root',
@@ -454,7 +454,9 @@ const initBrowsePreview = ({ document: { body } }) => {
   })({});
 
   const config = (({ defaultConfig }) => {
-    const defineString = (_val = '') => {
+    const defineConfigString = ({kind = '', defaultValue = kind}) => {
+      let _val = defaultValue;
+
       const subs = new Set();
 
       const notify = () =>
@@ -486,7 +488,9 @@ const initBrowsePreview = ({ document: { body } }) => {
       };
     };
 
-    const defineNumber = (_val = 0) => {
+    const defineConfigNumber = ({kind = 0, defaultValue = kind}) => {
+      let _val = defaultValue;
+
       const subs = new Set();
 
       const notify = () =>
@@ -518,7 +522,9 @@ const initBrowsePreview = ({ document: { body } }) => {
       };
     };
 
-    const defineToggle = (_val = false) => {
+    const defineConfigToggle = ({kind = false, defaultValue = kind}) => {
+      let _val = defaultValue;
+
       const subs = new Set();
 
       const notify = () =>
@@ -548,17 +554,20 @@ const initBrowsePreview = ({ document: { body } }) => {
         },
         set,
         toggle,
+        next: toggle,
+        prev: toggle,
         subscribe,
       };
     };
 
-    const defineSequence = (
-      values = ['a', 'b', 'c'],
+    const defineConfigSequence = ({
+      kind: values = ['a', 'b', 'c'],
       defaultValue = values[0],
-    ) => {
+    }) => {
       const toHtmlValue = (v) => `${v}`;
       const _values = values.map(toHtmlValue);
-      let _val = toHtmlValue(defaultValue ?? values[0]);
+      let _val = toHtmlValue(defaultValue);
+
       const subs = new Set();
 
       const notify = () =>
@@ -601,32 +610,42 @@ const initBrowsePreview = ({ document: { body } }) => {
     };
 
     const configTypeMap = new Map([
-      ['string', defineString],
-      ['object', defineSequence],
-      ['number', defineNumber],
-      ['boolean', defineToggle],
+      ['string', defineConfigString],
+      ['object', defineConfigSequence],
+      ['number', defineConfigNumber],
+      ['boolean', defineConfigToggle],
     ]);
 
-    const defineConfig = ([name, { kind }]) => [
-      configTypeMap.has(typeof kind)
-        ? [name, configTypeMap.get(typeof kind)(kind)]
-        : tee.warn([], `invalid config type for entry ${name}`),
-    ];
+    const defineConfigEntry = ([name, config]) => 
+      configTypeMap.has(typeof config.kind)
+      ? [name, 
+        ((configEntry) => {
+          configEntry.config = config;
+          return configEntry;
+        })(configTypeMap.get(typeof config.kind)(config))]
+        : tee.warn([], `invalid config type for entry ${name}`);
 
     const configBindings = Object.fromEntries(
-      Object.entries(defaultConfig).flatMap(defineConfig),
+      Object.entries(defaultConfig).flatMap(defineConfigEntry)
     );
 
     return configBindings;
   })({ defaultConfig });
 
-  (({
-    config: {
-      interleave_active_player_count,
-      interleave_duration_ms,
-      interleave_bpm,
-    },
+  (({document,
+    configBindings,
   }) => {
+    const bindCSSProperty = ([name, entry]) => {
+      const registeredCSSProperty = getRegisteredCSSProperty(entry.config.cssvar);
+      if (registeredCSSProperty) {
+        entry.subscribe((newValue) => 
+          registeredCSSProperty.set(newValue, {on: document.querySelector(entry.config.cssvar.selector ?? ':root')})
+        );
+      }
+    };
+
+    Object.entries(configBindings).forEach(bindCSSProperty);
+
     /* TODO - set up @property automatically */
     interleave_active_player_count.subscribe((newValue) => {
       setRegisteredCSSProperty({
@@ -649,7 +668,7 @@ const initBrowsePreview = ({ document: { body } }) => {
         syntax: '<time>',
       });
     });
-  })({ config });
+  })({ document, configBindings });
 
   (({ configBindings, defaultConfig, actions }) => {
     const defaultContainer = GM_addElement(body, 'section', {
@@ -994,7 +1013,7 @@ const initBrowsePreview = ({ document: { body } }) => {
       const isImageRegex = new RegExp(matchImage);
 
       const updateFilter = () =>
-        // filter: defineString('.*\.mp4$'),
+        // filter: defineConfigString('.*\.mp4$'),
         // ^.*\.(?:mp4|mov)$|^.*\.(?:jpg|jpeg|png|)$|^.*\.(?:)$
         new RegExp(
           [
@@ -1484,407 +1503,6 @@ const initBrowsePreview = ({ document: { body } }) => {
   )({ window, config });
 
 
-  /**
-   * Interleaved player (via transform + animation)
-   */
-  (({ to, config: { player, playpause, interleave_active_player_count } }) => {
-    const addWrappedMedia = (
-      ({
-        window: { console },
-        config: {
-          imageduration,
-          interleave_active_player_count,
-          interleave_duration_ms,
-          interleave_bpm,
-          interleave_timing,
-          interleave_max_samples,
-          interleave_sampling,
-          repeat_playing,
-        },
-      }) =>
-      ({
-        to,
-        idx,
-        nextFile,
-        autoplay = false,
-        muted = true,
-        class: attr_class = '',
-        id,
-        ...attrs
-      } = {}) => {
-        const wrapper = GM_addElement(to, 'div', { class: `vidwrap i${idx}` });
-        wrapper.style.setProperty('--playerIdx', idx);
-        wrapper.style.setProperty('--s-playerIdx', `'${idx}'`);
-
-        let _playbackErrors = 0;
-        const maxErrorCount = 10,
-          addToCountOnError = 1,
-          addToCountOnSuccess = -2;
-
-        const videoA = GM_addElement(wrapper, 'video', {
-          preload: '',
-          muted: '',
-          class: 'a',
-          ...attrs,
-        });
-
-        const videoB = GM_addElement(wrapper, 'video', {
-          preload: '',
-          muted: '',
-          class: 'b',
-          ...attrs,
-        });
-
-        const imageI = GM_addElement(wrapper, 'img', {});
-
-        const imageJ = GM_addElement(wrapper, 'img', {});
-
-        const video = videoA;
-
-        /**
-         * Resume playback using last active media player
-         */
-        const play = () => {
-          currentSrc ??= nextMedia();
-          video.volume = 0;
-          video.muted = true;
-          video.play();
-        };
-        /**
-         * Pause playback
-         */
-        const pause = () => {
-          video.pause();
-        };
-
-        /**
-         * To ensure every file gets seen when interleaved
-         * repeat files shorter than the total time to cycle through all media
-         *
-         * Cue next media to switch in while not visible, e.g. half a cycle offset
-         */
-        const oneMinute = 60 * 1000;
-
-        const stepTime = () =>
-          interleave_timing.value === 'bpm'
-            ? oneMinute / interleave_bpm.value
-            : interleave_timing.value === 'span'
-              ? interleave_duration_ms.value
-              : Number.POSITIVE_INFINITY;
-
-        const cycleTime = () =>
-          stepTime() * interleave_active_player_count.value;
-
-        const cycleOffsetTime = () => stepTime() * idx;
-
-        // const nextMediaAfter = (mediaDuration) => mediaDuration > (cycleTime() * interleave_max_samples.value) ? :
-        // };
-
-        let nextMediaTimeoutId = null,
-          nextMediaTimeoutExpected = null,
-          nextMediaTimeoutResumeWithDuration = null;
-
-        const setNextMediaTimeout = (duration) => {
-          nextMediaTimeoutExpected = Date.now() + duration;
-          nextMediaTimeoutId =
-            clearTimeout(nextMediaTimeoutId) ??
-            setTimeout(() => {
-              nextMediaTimeoutExpected = null;
-              nextMediaTimeoutResumeWithDuration = null;
-              nextMedia();
-            }, duration);
-        };
-        const pauseNextMediaTimeout = () => {
-          nextMediaTimeoutResumeWithDuration =
-            Date.now() - (nextMediaTimeoutExpected ?? Number.POSITIVE_INFINITY);
-          nextMediaTimeoutId = clearTimeout(nextMediaTimeoutId);
-        };
-        const resumeNextMediaTimeout = () =>
-          isFinite(nextMediaTimeoutResumeWithDuration) &&
-          setNextMediaTimeout(nextMediaTimeoutResumeWithDuration);
-
-        const nextMedia = async () => {
-          const { url, isImage, isVideo } = await nextFile();
-          console.debug(
-            `nextMedia idx: ${idx}, url: ${url}, isImage: ${isImage}, isVideo: ${isVideo}`,
-          );
-          if (isVideo) {
-            if (wrapper.dataset.active === 'a') {
-              videoB.src = url;
-              videoB.addEventListener(
-                'canplaythrough',
-                () => {
-                  wrapper.dataset.active = 'b';
-                  videoA.removeAttribute('src');
-                  videoA.load();
-                  imageJ.removeAttribute('src');
-                  imageI.removeAttribute('src');
-                },
-                { once: true },
-              );
-              videoB.load();
-            } else {
-              videoA.src = url;
-              videoA.addEventListener(
-                'canplaythrough',
-                () => {
-                  wrapper.dataset.active = 'a';
-                  videoB.removeAttribute('src');
-                  videoB.load();
-                  imageJ.removeAttribute('src');
-                  imageI.removeAttribute('src');
-                },
-                { once: true },
-              );
-              videoA.load();
-            }
-          } else if (isImage) {
-            if (wrapper.dataset.active === 'i') {
-              imageJ.src = url;
-              imageJ.addEventListener(
-                'load',
-                () => {
-                  wrapper.dataset.active = 'j';
-                  videoA.removeAttribute('src');
-                  videoB.removeAttribute('src');
-                  imageI.removeAttribute('src');
-                },
-                { once: true },
-              );
-            } else {
-              imageI.src = url;
-              imageI.addEventListener('load', () => onLoad(imageI), {
-                once: true,
-              });
-            }
-            setNextMediaTimeout(imageduration.value * 1000);
-          } else {
-            setNextMediaTimeout(100);
-            wrapper.dataset.active = 'x';
-          }
-        };
-
-        const onPlay = (video) => {
-          // console.info(`${idx} playing '${decodeURI(video.src)}'`);
-
-          video.classList.remove('paused');
-          video.classList.add('playing');
-
-          document
-            .querySelectorAll(
-              `body > table > tbody > tr:has([href="${video.src.split('/').slice(-1)}"])`,
-            )
-            .forEach((tr) => {
-              tr.classList.remove('paused');
-              tr.classList.add('playing');
-              tr.style.setProperty('--playerIdx', idx);
-              tr.style.setProperty('--s-playerIdx', `'${idx}'`);
-
-              const undo = (() => {
-                let undone = false;
-                return () => {
-                  if (!undone) {
-                    undone = true;
-                    tr.classList.remove('playing');
-                    tr.classList.add('played');
-                  }
-                };
-              })();
-              video.addEventListener(
-                'ended',
-                () => {
-                  tr.classList.remove('playing');
-                  tr.classList.add('played');
-                },
-                { once: true },
-              );
-
-              video.addEventListener('loadstart', undo, { once: true });
-            });
-        };
-
-        const onPause = (video) => {
-          // console.info(`${idx} paused '${decodeURI(video.src)}'`);
-
-          video.classList.remove('playing');
-          video.classList.add('paused');
-
-          document
-            .querySelectorAll(
-              `body > table > tbody > tr:has([href="${video.src.split('/').slice(-1)}"])`,
-            )
-            .forEach((tr) => {
-              tr.classList.remove('playing');
-              tr.classList.add('paused');
-              tr.style.setProperty('--playerIdx', idx);
-              tr.style.setProperty('--s-playerIdx', `'${idx}'`);
-            });
-        };
-
-        videoA.addEventListener('play', () => onPlay(videoA), {});
-        videoA.addEventListener('pause', () => onPause(videoA), {});
-
-        videoB.addEventListener('play', () => onPlay(videoB), {});
-        videoB.addEventListener('pause', () => onPause(videoB), {});
-
-        (({ idx }) =>
-          [
-            [videoA, 'A'],
-            [videoB, 'B'],
-          ].forEach(([video, videoIdx]) =>
-            [
-              ['play', 'debug'],
-              ['pause', 'debug'],
-              ['volumechange', 'debug'],
-              ['canplay', 'info'],
-              ['canplaythrough', 'info'],
-              ['seeked', 'info'],
-              ['seeking', 'debug'],
-              ['timeupdate', 'debug'],
-              ['durationchange', 'debug'],
-              ['ratechange', 'debug'],
-              ['ended', 'info'],
-              ['emptied', 'debug'],
-              ['loadstart', 'debug'],
-              ['loadeddata', 'debug'],
-              ['loadedmetadata', 'debug'],
-              ['progress', 'debug'],
-              ['waiting', 'debug'],
-              ['stalled', 'debug'],
-              ['suspend', 'debug'],
-              ['error', 'debug'],
-            ].forEach((eventName, loglevel) =>
-              video.addEventListener(eventName, () =>
-                console?.[loglevel]?.(
-                  `${idx}${videoIdx} ${eventName} '${decodeURI(video.src)}'`,
-                ),
-              ),
-            ),
-          ))({ idx });
-
-        /* Playback */
-        const onCanplaythrough = (video) => {
-          imageI.removeAttribute('src');
-          imageJ.removeAttribute('src');
-
-          video.play();
-        };
-        const onEnded = (video) => {
-          _playbackErrors = Math.max(0, _playbackErrors + addToCountOnSuccess);
-
-          nextMedia();
-        };
-        videoA.addEventListener('canplaythrough', () =>
-          onCanplaythrough(videoA),
-        );
-        videoB.addEventListener('canplaythrough', () =>
-          onCanplaythrough(videoB),
-        );
-        videoA.addEventListener('ended', () => onEnded(videoA));
-        videoB.addEventListener('ended', () => onEnded(videoB));
-
-        video.addEventListener('stalled', () => {
-          console.info(`${idx} stalled '${decodeURI(video.src)}'`);
-        });
-        video.addEventListener('error', () => {
-          console.warn(`${idx} error loading '${decodeURI(video.src)}'`);
-
-          if ((_playbackErrors += addToCountOnError) > maxErrorCount) {
-            video.pause();
-            video.classList.add('error');
-            console.warn(`${idx} exceeded max error count`);
-          } else {
-            nextMedia();
-          }
-        });
-
-        return {
-          wrapper,
-          player: video,
-          play,
-          pause,
-          enable: () => {
-            video.classList.remove('off');
-          },
-          disable: () => {
-            video.pause();
-            video.removeAttribute('src');
-            video.classList.add('off');
-            image.removeAttribute('src');
-          },
-        };
-      }
-    )({ window, config });
-    const interleavePlayerContainer = GM_addElement(to, 'section', {
-      class: 'player interleave',
-    });
-
-    GM_addElement(interleavePlayerContainer, 'label', {
-      for: 'toggle_playpause_playing',
-    });
-    GM_addElement(interleavePlayerContainer, 'label', {
-      for: 'toggle_playpause_paused',
-    });
-    const filelist = getFileList();
-
-    const nextFile = async () => await filelist.next();
-
-    const mediaPlayers = [
-      ...mapIter(
-        rangeIter({
-          start: 0,
-          count: Math.max(...defaultConfig.interleave_active_player_count.kind),
-        }),
-        (i) =>
-          addWrappedMedia({
-            to: interleavePlayerContainer,
-            class: `i${i}`,
-            id: `i${i}`,
-            idx: i,
-            nextFile,
-            autoplay: false,
-          }),
-      ),
-    ];
-    const activeMediaPlayers = () => [
-      ...takeIter(mediaPlayers.values(), interleave_active_player_count.value),
-    ];
-
-    const updateActivePlayerCount = (activePlayerCount) =>
-      mediaPlayers.forEach((mediaPlayer, i) =>
-        i < activePlayerCount ? mediaPlayer.enable() : mediaPlayer.disable(),
-      );
-
-    interleave_active_player_count.subscribe(updateActivePlayerCount);
-
-    const play = () => {
-      activeMediaPlayers().forEach((mediaPlayer) => {
-        mediaPlayer.play();
-      });
-    };
-    const pause = () => {
-      mediaPlayers.forEach((mediaPlayer) => {
-        mediaPlayer.pause();
-      });
-    };
-
-    const updatePlaybackState = (playbackState, activePlayer) =>
-      activePlayer === 'interleave' && playbackState === 'playing'
-        ? play()
-        : pause();
-
-    playpause.subscribe((playbackState) =>
-      updatePlaybackState(playbackState, player.value),
-    );
-    player.subscribe((activePlayer) =>
-      updatePlaybackState(playpause.value, activePlayer),
-    );
-
-    return {
-      play,
-      pause,
-    };
-  })({ to: players, config });
 
   // const linearPlayer = (({ to, config }) => {
   //   const container = GM_addElement(to, 'section', {

@@ -203,7 +203,6 @@ function! mayhem#adjustcellwidths(from, to, width) abort
         \->add([from, to, a:width])
         \->filter({i, v -> v[0] > v[1] && v[2] > 0})
         " \->setcellwidths()
-  echo a
   call setcellwidths(a)
 endfunc
 

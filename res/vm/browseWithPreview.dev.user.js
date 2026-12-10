@@ -1,7 +1,6 @@
-
 // @name        browseWithPreview dev
 // @namespace   mayhem
-// @version     1.0.573
+// @version     1.0.581
 // @author      flowsINtomAyHeM
 // @description File browser with media preview
 // @downloadURL http://localhost:3333/vm/browseWithPreview/browseWithPreview.dev.user.js
@@ -454,7 +453,7 @@ const initBrowsePreview = ({ document: { body } }) => {
   })({});
 
   const config = (({ defaultConfig }) => {
-    const defineConfigString = ({kind = '', defaultValue = kind}) => {
+    const defineConfigString = ({ kind = '', defaultValue = kind }) => {
       let _val = defaultValue;
 
       const subs = new Set();
@@ -488,7 +487,7 @@ const initBrowsePreview = ({ document: { body } }) => {
       };
     };
 
-    const defineConfigNumber = ({kind = 0, defaultValue = kind}) => {
+    const defineConfigNumber = ({ kind = 0, defaultValue = kind }) => {
       let _val = defaultValue;
 
       const subs = new Set();
@@ -522,7 +521,7 @@ const initBrowsePreview = ({ document: { body } }) => {
       };
     };
 
-    const defineConfigToggle = ({kind = false, defaultValue = kind}) => {
+    const defineConfigToggle = ({ kind = false, defaultValue = kind }) => {
       let _val = defaultValue;
 
       const subs = new Set();
@@ -616,58 +615,39 @@ const initBrowsePreview = ({ document: { body } }) => {
       ['boolean', defineConfigToggle],
     ]);
 
-    const defineConfigEntry = ([name, config]) => 
+    const defineConfigEntry = ([name, config]) =>
       configTypeMap.has(typeof config.kind)
-      ? [name, 
-        ((configEntry) => {
-          configEntry.config = config;
-          return configEntry;
-        })(configTypeMap.get(typeof config.kind)(config))]
+        ? [
+            name,
+            ((configEntry) => {
+              configEntry.config = config;
+              return configEntry;
+            })(configTypeMap.get(typeof config.kind)(config)),
+          ]
         : tee.warn([], `invalid config type for entry ${name}`);
 
     const configBindings = Object.fromEntries(
-      Object.entries(defaultConfig).flatMap(defineConfigEntry)
+      Object.entries(defaultConfig).flatMap(defineConfigEntry),
     );
 
     return configBindings;
   })({ defaultConfig });
 
-  (({document,
-    configBindings,
-  }) => {
+  (({ document, configBindings }) => {
     const bindCSSProperty = ([name, entry]) => {
-      const registeredCSSProperty = getRegisteredCSSProperty(entry.config.cssvar);
+      const registeredCSSProperty = getRegisteredCSSProperty(
+        entry.config.cssvar,
+      );
       if (registeredCSSProperty) {
-        entry.subscribe((newValue) => 
-          registeredCSSProperty.set(newValue, {on: document.querySelector(entry.config.cssvar.selector ?? ':root')})
+        entry.subscribe((newValue) =>
+          registeredCSSProperty.set(newValue, {
+            on: document.querySelector(entry.config.cssvar.selector ?? ':root'),
+          }),
         );
       }
     };
 
     Object.entries(configBindings).forEach(bindCSSProperty);
-
-    /* TODO - set up @property automatically */
-    interleave_active_player_count.subscribe((newValue) => {
-      setRegisteredCSSProperty({
-        name: '--interleave-active-player-count',
-        value: newValue,
-        syntax: '<integer>',
-      });
-    });
-    interleave_bpm.subscribe((newValue) => {
-      setRegisteredCSSProperty({
-        name: '--interleave-bpm',
-        value: `${newValue}`,
-        syntax: '<number>',
-      });
-    });
-    interleave_duration_ms.subscribe((newValue) => {
-      setRegisteredCSSProperty({
-        name: '--interleave-duration-ms',
-        value: `${newValue}ms`,
-        syntax: '<time>',
-      });
-    });
   })({ document, configBindings });
 
   (({ configBindings, defaultConfig, actions }) => {
@@ -761,20 +741,20 @@ const initBrowsePreview = ({ document: { body } }) => {
      */
   })({ configBindings: config, defaultConfig, actions });
 
-  // (({ to, config, actions }) => {
-  // const repeatGrouping = addGrouping({ to });
-  // const playerGrouping = addGrouping({ to });
-  // const interleaveGrouping = addGrouping({ to: playerGrouping });
-  // const gridGrouping = addGrouping({ to: playerGrouping });
-  // const filesGrouping = addGrouping({ to });
-  // const actionsGrouping = addGrouping({ to });
-  // addAction({
-  // textContent: 'Flag for review',
-  // action: actions.flag,
-  // name: 'flag',
-  // to: actionsGrouping,
-  // });
-  // })({ to: toggles, configBindings: config, defaultConfig, actions });
+  (({ to, config, actions }) => {
+    // const repeatGrouping = addGrouping({ to });
+    // const playerGrouping = addGrouping({ to });
+    // const interleaveGrouping = addGrouping({ to: playerGrouping });
+    // const gridGrouping = addGrouping({ to: playerGrouping });
+    // const filesGrouping = addGrouping({ to });
+    // const actionsGrouping = addGrouping({ to });
+    // addAction({
+    // textContent: 'Flag for review',
+    // action: actions.flag,
+    // name: 'flag',
+    // to: actionsGrouping,
+    // });
+    // })({ to: toggles, configBindings: config, defaultConfig, actions });
 
     addToggle({
       textContent: 'Shuffle playlist on load',
@@ -1133,8 +1113,12 @@ const initBrowsePreview = ({ document: { body } }) => {
     }
   )({ config, shuffleArray: shuffle });
 
-  const updateFileListingPlaybackStatus = ({video, video: {src}, idx, status}) =>
-
+  const updateFileListingPlaybackStatus = ({
+    video,
+    video: { src },
+    idx,
+    status,
+  }) =>
     document
       .querySelectorAll(
         `body > table > tbody > tr:has([href="${src.split('/').slice(-1)}"])`,
@@ -1168,7 +1152,7 @@ const initBrowsePreview = ({ document: { body } }) => {
   /**
    * Interleaved player (via canvas)
    */
-  (({
+  ({
     window: { console },
     to,
     config: {
@@ -1315,15 +1299,9 @@ const initBrowsePreview = ({ document: { body } }) => {
 
       const cue = () => {
         video.src = url;
-        video.addEventListener(
-          'canplaythrough',
-          () => {
-          },
-          { once: true },
-        );
+        video.addEventListener('canplaythrough', () => {}, { once: true });
         video.load();
       };
-
 
       /**
        * Resume playback using last active media player
@@ -1347,7 +1325,7 @@ const initBrowsePreview = ({ document: { body } }) => {
         video.classList.remove('paused');
         video.classList.add('playing');
 
-        updateFileListingPlaybackStatus({video, idx, status: 'playing'});
+        updateFileListingPlaybackStatus({ video, idx, status: 'playing' });
       };
 
       const onPause = (video) => {
@@ -1356,16 +1334,14 @@ const initBrowsePreview = ({ document: { body } }) => {
         video.classList.remove('playing');
         video.classList.add('paused');
 
-        updateFileListingPlaybackStatus({video, idx, status: 'paused'});
+        updateFileListingPlaybackStatus({ video, idx, status: 'paused' });
       };
 
       video.addEventListener('play', onPlay, {});
       video.addEventListener('pause', onPause, {});
 
       (({ idx }) =>
-        [
-          [video, 'A'],
-        ].forEach(([video, videoIdx]) =>
+        [[video, 'A']].forEach(([video, videoIdx]) =>
           [
             ['play', 'debug'],
             ['pause', 'debug'],
@@ -1438,7 +1414,7 @@ const initBrowsePreview = ({ document: { body } }) => {
           video.classList.add('off');
         },
       };
-    }
+    };
 
     const canvasPlayerContainer = GM_addElement(to, 'section', {
       class: 'player canvas',
@@ -1481,9 +1457,7 @@ const initBrowsePreview = ({ document: { body } }) => {
         ...mapIter(
           rangeIter({
             start: 0,
-            count: Math.max(
-              ...defaultConfig.interleave_active_player_count.kind,
-            ),
+            count: Math.max(...interleave_active_player_count.config.kind),
           }),
           (i) =>
             addWrappedSource({
@@ -1495,82 +1469,107 @@ const initBrowsePreview = ({ document: { body } }) => {
               autoplay: false,
             }),
         ),
+      ];
       const activeSources = () => [
         ...takeIter(sources.values(), interleave_active_player_count.value),
       ];
 
-      ];
-  )({ window, config });
+      const updateActiveSourcesCount = (activeSourcesCount) =>
+        sources.forEach((source, i) =>
+          i < activeSourcesCount ? source.enable() : source.disable(),
+        );
 
+      interleave_active_player_count.subscribe(updateActiveSourcesCount);
 
+      const play = () => activeSources().forEach((source) => source.play());
+      const pause = () => sources.forEach((source) => source.pause());
 
-  // const linearPlayer = (({ to, config }) => {
-  //   const container = GM_addElement(to, 'section', {
-  //     class: 'player linear paused',
-  //   });
+      const updatePlaybackState = (playbackState, activePlayer) =>
+        activePlayer === 'interleave' && playbackState === 'playing'
+          ? play()
+          : pause();
 
-  //   ['last', 'cue-prev', 'current', 'cue-next'].forEach((cl) =>
-  //     addWrappedMedia({ to: container, class: cl }),
-  //   );
-
-  //   const filelist = getFileList({ repeat_playlist: true, shuffle: false });
-
-  //   return {
-  //     play: () => {
-  //       container.querySelectorAll('current').forEach((video) => {
-  //         video.src = filelist?.next().value;
-  //         video.play();
-  //       });
-  //       container.classList.add('playing');
-  //       container.classList.remove('paused');
-  //     },
-  //     pause: () => {
-  //       container.querySelectorAll('current').forEach((video) => {
-  //         video.pause();
-  //       });
-  //       container.classList.add('paused');
-  //       container.classList.remove('playing');
-  //     },
-  //   };
-  // })({ to: players, config });
-
-  document.querySelectorAll('a.file').forEach((file) =>
-    file.addEventListener('click', (e) => {
-      let last = document.querySelector('.last');
-      let next = document.querySelector('.cue-next');
-      let prev = document.querySelector('.cue-prev');
-      let current = document.querySelector('.current');
-
-      const nextFile = file.closest('tr').parentNode.closest('tr');
-      next.addEventListener(
-        'canplaythrough',
-        () => {
-          next.play();
-          current.pause();
-          last.classList.replace('last', 'last2');
-          current.classList.replace('current', 'last');
-          next.classList.replace('cue-next', 'current');
-
-          /* set src of new next & prev to new neighbouring files */
-          prev.classList.replace('cue-prev', 'cue-next');
-          next.setAttribute('src', nextFile.getAttribute('href'));
-        },
-        { once: true },
+      playpause.subscribe((playbackState) =>
+        updatePlaybackState(playbackState, player.value),
       );
-      next.setAttribute('src', nextFile.getAttribute('href'));
-      e.preventDefault();
-      return false;
-    }),
-  );
+      player.subscribe((activePlayer) =>
+        updatePlaybackState(playpause.value, activePlayer),
+      );
 
-  breadcrumbs({ to: qs`body`.one, classList: 'top right fixed' });
+      return {
+        play,
+        pause,
+      };
+    })({ window, config });
 
-  (({ bluronblur, config: { bluronblurtimeout } }) => {
-    const { setHiddenTimeout } = bluronblur({
-      hiddenTimeout: bluronblurtimeout,
-    });
-    bluronblurtimeout.subscribe((newTimeout) => setHiddenTimeout(newTimeout));
-  })({ bluronblur, breadcrumbs, config });
+    // const linearPlayer = (({ to, config }) => {
+    //   const container = GM_addElement(to, 'section', {
+    //     class: 'player linear paused',
+    //   });
+
+    //   ['last', 'cue-prev', 'current', 'cue-next'].forEach((cl) =>
+    //     addWrappedMedia({ to: container, class: cl }),
+    //   );
+
+    //   const filelist = getFileList({ repeat_playlist: true, shuffle: false });
+
+    //   return {
+    //     play: () => {
+    //       container.querySelectorAll('current').forEach((video) => {
+    //         video.src = filelist?.next().value;
+    //         video.play();
+    //       });
+    //       container.classList.add('playing');
+    //       container.classList.remove('paused');
+    //     },
+    //     pause: () => {
+    //       container.querySelectorAll('current').forEach((video) => {
+    //         video.pause();
+    //       });
+    //       container.classList.add('paused');
+    //       container.classList.remove('playing');
+    //     },
+    //   };
+    // })({ to: players, config });
+
+    document.querySelectorAll('a.file').forEach((file) =>
+      file.addEventListener('click', (e) => {
+        let last = document.querySelector('.last');
+        let next = document.querySelector('.cue-next');
+        let prev = document.querySelector('.cue-prev');
+        let current = document.querySelector('.current');
+
+        const nextFile = file.closest('tr').parentNode.closest('tr');
+        next.addEventListener(
+          'canplaythrough',
+          () => {
+            next.play();
+            current.pause();
+            last.classList.replace('last', 'last2');
+            current.classList.replace('current', 'last');
+            next.classList.replace('cue-next', 'current');
+
+            /* set src of new next & prev to new neighbouring files */
+            prev.classList.replace('cue-prev', 'cue-next');
+            next.setAttribute('src', nextFile.getAttribute('href'));
+          },
+          { once: true },
+        );
+        next.setAttribute('src', nextFile.getAttribute('href'));
+        e.preventDefault();
+        return false;
+      }),
+    );
+
+    breadcrumbs({ to: qs`body`.one, classList: 'top right fixed' });
+
+    (({ bluronblur, config: { bluronblurtimeout } }) => {
+      const { setHiddenTimeout } = bluronblur({
+        hiddenTimeout: bluronblurtimeout,
+      });
+      bluronblurtimeout.subscribe((newTimeout) => setHiddenTimeout(newTimeout));
+    })({ bluronblur, breadcrumbs, config });
+  };
 };
 
 const browsePreviewToggleIds = addStyleToggles([

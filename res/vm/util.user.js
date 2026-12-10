@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          Utils for Userscripts
 // @namespace     mayhem
-// @version       1.1.334
+// @version       1.1.337
 // @author        flowsINtomAyHeM
 // @downloadURL   http://localhost:3333/vm/util.user.js
 // @exclude-match *
@@ -208,22 +208,37 @@ const {
     return { name, s_name };
   };
 
-  const cssCalcInfinity = (v, u) =>
+  const cssCalcInfinity = ({ value: v, unit: u }) =>
     v >= Number.POSITIVE_INFINITY
       ? `calc(Infinity${u !== undefined ? ` * 1${u}` : ''})`
       : v <= Number.NEGATIVE_INFINITY
         ? `calc(-Infinity${u !== undefined ? ` * 1${u}` : ''})`
         : `${v}${u}`;
 
+  const parseNumericValue = (v, defaultunit = '') =>
+    [
+      ...`${v}`.matchAll(
+        /(?<valstr>-?\d*\.*\d+(?<exponent>e-?\d+)?)(?<unit>\D*$)/g,
+      ),
+    ].map(({ groups: { valstr, ...args } }) => ({
+      unit: defaultunit,
+      valstr,
+      float: parseFloat(valstr),
+      integer: parseInt(valstr),
+      ...args,
+    }))[0];
+
   const syntaxFormats = new DefaultedMap(
     (v) => `${v}`,
     [
       '<time>',
-      (v) => `${cssCalcInfinity(v, 'ms')}`,
+      (v) => `${cssCalcInfinity(parseNumericValue(v, 'ms'))}`,
       '<integer>',
-      (v) => `${cssCalcInfinity(v.toFixed(1))}`,
+      (v) => `${cssCalcInfinity(parseNumericValue(v).toFixed(1))}`,
       '<number>',
-      (v) => `${cssCalcInfinity(v)}`,
+      (v) => `${cssCalcInfinity(parseNumericValue(v))}`,
+      '<string>',
+      (v) => quoteunquoted`${v}`,
     ],
   );
 
@@ -245,13 +260,13 @@ const {
       newValue,
       asString = _asString,
     }) => {
-      let output = newValue,
-        s_output = `'${asString(newValue)}'`;
+      let output = syntaxFormats.get(syntax)(newValue),
+        s_output = `'${asString(output)}'`;
 
-      if (syntax === '<string>') {
-        output = quoteUnquoted`${newValue}`;
-        s_output = output;
-      }
+      // if (syntax === '<string>') {
+      //   output = quoteUnquoted`${newValue}`;
+      //   s_output = output;
+      // }
 
       on.style.setProperty(name, output);
       on.style.setProperty(s_name, s_output);

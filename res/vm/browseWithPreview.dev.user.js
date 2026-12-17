@@ -1,6 +1,6 @@
 // @name        browseWithPreview dev
 // @namespace   mayhem
-// @version     1.0.581
+// @version     1.0.582
 // @author      flowsINtomAyHeM
 // @description File browser with media preview
 // @downloadURL http://localhost:3333/vm/browseWithPreview/browseWithPreview.dev.user.js

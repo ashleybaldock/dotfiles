@@ -11,33 +11,47 @@ let g:mayhem_autoloaded_echo = 1
 "
 " echos args, joined with a space
 "
+function! echo#echo(...) abort
+  exec 'echo ''' .. flatten([a:000], 1)->join(' ') .. ''''
+endfunc
+
+"
+" echos args, joined with a space
+"
 " returns the first argument unchanged, to allow chaining
 "
 " e.g.:
 "
 "   getcellwidths()
-"   \->echo#echo()
+"   \->echo#tee()
 "   \->filter({i,v -> v[0] < 256})
 "
-function! echo#echo(...) abort
-  exec 'echo ''' .. flattennew(a:000, 1)->join(' ') .. ''''
+function! echo#tee(...) abort
+  call echo#echo(flattennew(a:000, 1))
   return a:1
 endfunc
 
 "
+"     call             a:000        flatten(a:000, 1)       [a:000]       flatten([a:000], 1)
+"    (a)         ->     [a]        ->  [a]                   -> [[a]]      ->  [a]
+"    (a, b)      ->    [a, b]      ->  [a, b]                -> [[a,b]]    ->  [a, b]
+"   ([a, b])     ->   [[a, b]]     ->  [a, b]                -> [[[a,b]]]  ->  [a, b]
+" ([a,1], [b,2]) -> [[a,1], [b,2]] ->  [[a,1], [b,2]]        ->  [[a,1     ->  [[a,1], [b,2]]
+"
 " [[group, ...items], ...]
 "
-function! echo#formatlist(...) abort
-  return mapnew(a:000, {i, v -> [
+function! echo#formatlist(list) abort
+  return mapnew(a:list, {i, v -> [
         \ 'echoh ' .. v[0],
-        \ 'echon ''' .. flattennew([v[1]])->join(' ') .. '''',
+        \ 'echon ''' .. flatten(v[1:-1])->join(' ') .. '''',
         \]})
         \->add('echoh None')
+        \->flatten()
         \->join('|')
 endfunc
 
-function! echo#format(group, ...) abort
-  return echo#formatlist([a:group, a:000])
+function! echo#format(...) abort
+  return echo#formatlist([a:000])
 endfunc
 
 "

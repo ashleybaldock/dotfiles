@@ -2,42 +2,40 @@ set encoding=utf-8
 scriptencoding utf-8
 set nocompatible
 
-let g:coc_node_path = '/opt/homebrew/bin/node'
+let $VIMHOME = expand('<sfile>:p:h')
 
-let $VIMHOME=expand('<sfile>:p:h')
-
-let g:mayhem_dir_backup    = $VIMHOME..'/backup'
-let g:mayhem_dir_swap      = $VIMHOME..'/swap'
-let g:mayhem_dir_undo      = $VIMHOME..'/undo'
-let g:mayhem_dir_view      = $VIMHOME..'/view'
-" See: ./autoload/session.vim
-let g:mayhem_dir_session   = $VIMHOME..'/session'
-" See: ./plugin/templates.vim
-let g:mayhem_dir_template  = $VIMHOME..'/templates'
+let g:mayhem_dir_backup    = $VIMHOME .. '/backup'
+let g:mayhem_dir_swap      = $VIMHOME .. '/swap'
+let g:mayhem_dir_undo      = $VIMHOME .. '/undo'
+let g:mayhem_dir_view      = $VIMHOME .. '/view'
+" Related: $VIMHOME/autoload/session.vim
+let g:mayhem_dir_session   = $VIMHOME .. '/session'
+" Related: $VIMHOME/plugin/templates.vim
+let g:mayhem_dir_template  = $VIMHOME .. '/templates'
 
 "
 " Set up folders which have special behaviour
-" See: ./autoload/mayhem.vim
-"      ./plugin/statusline.vim
-"      ./plugin/templates.vim
+" See: $VIMHOME/autoload/mayhem.vim
+"      $VIMHOME/plugin/statusline.vim
+"      $VIMHOME/plugin/templates.vim
 "
 " (path)hint: displayed next to file name in statusline
 "    subtype: filetype variant based on location, used for:
-"    - extended syntax highlighting (e.g. ./after/syntax/vim.syntax.vim)
-"    - template selection (see: ./plugin/templates.vim)
+"    - extended syntax highlighting (e.g. $VIMHOME/after/syntax/vim.syntax.vim)
+"    - template selection (see: $VIMHOME/plugin/templates.vim)
 "
 let g:mayhem_path_hints = {
-      \ $VIMHOME..'/after/ftplugin': #{ hint: '(️v/️a/️f)️', subtype: 'after.ftplugin'},
-      \ $VIMHOME..'/after/plugin':   #{ hint: '(️v/️a/️p)️', subtype: 'after.plugin'},
-      \ $VIMHOME..'/after/syntax':   #{ hint: '(️v/️a/️s)️', subtype: 'after.syntax'},
-      \ $VIMHOME..'/autoload':       #{ hint: '(️v/️au)️', subtype: 'autoload'},
-      \ $VIMHOME..'/colors':         #{ hint: '(️v/️cl)️', subtype: 'colors'},
-      \ $VIMHOME..'/ftplugin':       #{ hint: '(️v/️f)️'},
-      \ $VIMHOME..'/plugin':         #{ hint: '(️v/️p)️'},
-      \ $VIMHOME..'/syntax':         #{ hint: '(️v/️s)️', subtype: 'syntax'},
-      \ $VIMHOME..'/templates':      #{ hint: '(️v/️tp)️', subtype: 'template'},
-      \ $VIMRUNTIME..'/syntax':      #{ hint: '[️$️VR/️s]️', subtype: 'syntax'},
-      \ '**/node_modules':           #{ hint: '[️/️️nm/️]️'},
+      \ $VIMHOME .. '/after/ftplugin': #{ hint: '(️v/️a/️f)️', subtype: 'after.ftplugin'},
+      \ $VIMHOME .. '/after/plugin':   #{ hint: '(️v/️a/️p)️', subtype: 'after.plugin'},
+      \ $VIMHOME .. '/after/syntax':   #{ hint: '(️v/️a/️s)️', subtype: 'after.syntax'},
+      \ $VIMHOME .. '/autoload':       #{ hint: '(️v/️au)️',  subtype: 'autoload'},
+      \ $VIMHOME .. '/colors':         #{ hint: '(️v/️cl)️',  subtype: 'colors'},
+      \ $VIMHOME .. '/ftplugin':       #{ hint: '(️v/️f)️',   subtype: 'ftplugin'},
+      \ $VIMHOME .. '/plugin':         #{ hint: '(️v/️p)️',   subtype: 'plugin'},
+      \ $VIMHOME .. '/syntax':         #{ hint: '(️v/️s)️',   subtype: 'syntax'},
+      \ $VIMHOME .. '/templates':      #{ hint: '(️v/️tp)️',  subtype: 'template'},
+      \ $VIMRUNTIME .. '/syntax':      #{ hint: '[️$️VR/️s]️', subtype: 'syntax'},
+      \ '**/node_modules':             #{ hint: '[️/️️nm/️]️'},
       \ }
 "
 " Set up mappings from filetype to file extensions
@@ -343,6 +341,7 @@ let g:html_font='monospace'
 let g:tmux_syntax_colors=0
 
 " Coc settings
+let g:coc_node_path = '/opt/homebrew/bin/node'
 let g:coc_enable_locationlist = 0
 let g:coc_border_joinchars = ['┬','┤','┴','├']
 let g:coc_borderchars  = [' ','⎥',' ','⎢','⎛','⎞','⎠','⎝']
@@ -357,7 +356,6 @@ let g:coc_global_extensions = ['coc-yank','coc-prettier','coc-json','coc-html','
 "g:coc_start_at_startup = 1
 "g:coc_text_prop_offset = 1000
 "g:coc_filetype_map (coc-document-filetype)
-"g:coc_node_path
 "g:coc_node_args
 "
 "g:coc_quickfix_open_command = copen (copen|cfirst)

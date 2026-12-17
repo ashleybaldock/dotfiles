@@ -76,3 +76,34 @@ body > section > div > video {
     inset 2px 2px 0 -1px #999;
   outline-offset: -0.5px;
 }
+
+body {
+  grid-template-rows: auto 1fr auto;
+  max-height: 100vh;
+  gap: 0;
+}
+
+body > section:first-of-type {
+  background-color: #000;
+}
+
+body > section + section {
+  grid-template-rows: auto;
+}
+
+body > section > canvas {
+  max-height: 60vh;
+  grid-row: 1/-1;
+}
+
+body > section > h3 {
+  grid-row: 1/-1;
+  z-index: 1;
+  opacity: 0.4;
+  letter-spacing: 0.1ch;
+}
+
+h1 {
+  margin: 0;
+  padding: 0.1em 0.5ch;
+}

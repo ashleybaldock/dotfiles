@@ -1,6 +1,7 @@
 {
 	"dependencies": {
-		"html-to-image": "^1.11.13"
+		"html-to-image": "^1.11.13",
+		"serve": "^14.2.8"
 	},
 	"devDependencies": {
 		"@violentmonkey/shortcut": "^1.4.4"

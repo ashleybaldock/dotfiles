@@ -25,6 +25,79 @@ function! sl#getCN(from, key, default = [a:key .. '_C', a:key .. '_N']) abort
         \->get(sl#CN())
 endfunc
 
+"
+" files
+"
+function! sl#fname() abort
+  return expand('%:t:r')
+endfunc
+
+function! sl#fdotx() abort
+  let ext = expand('%:e')
+  return ext == '' ? '' : '.' .. ext
+endfunc
+
+function! sl#ro() abort
+  return &readonly ? symbols#get('status.readonly') : ""
+endfunc
+
+function! sl#modif() abort
+  return [
+        \ '%{&modifiable?&modified?"',
+        \ symbols#get('status.modified') .. ' ',
+        \ '":"":"',
+        \ symbols#get('status.nomodifiable') .. ' ',
+        \ '"}',
+        \]->join('')
+endfunc
+
+"
+" checks
+"
+function! sl#utf8() abort
+  return &fenc !~ "^$\\|utf-8" || &bomb ? symbols#get('status.fencnot8') : ""
+endfunc
+
+function! sl#scbd() abort
+  return &scrollbind ? symbols#get('status.scrollbind') : ""
+endfunc
+
+function! sl#ff() abort
+  return &fileformat == "unix" ? "" : symbols#get('status.ffnotnix')
+endfunc
+
+function! sl#termpause() abort
+  return mode() =~# 'n' ?  symbols#get('status.termpause') : symbols#get('status.termplay')
+endfunc
+
+function! sl#diffw() abort
+  return getbufvar(bufnr(), 'mayhem_diff_with', '')
+endfunc
+
+" 0/anything and 2/n are usual
+function sl#conc() abort
+  return (&conceallevel == 0 || (&conceallevel == 2 && &concealcursor !~ "[vic]")) ? ""
+        \ : (["", "➊", "➁", "➌"][&conceallevel] .. (&concealcursor =~ "[vic]" ? "!" : ""))
+endfunc
+
+"
+" : > / ? @ - =
+"
+function! sl#cmdtype() abort
+  return getcmdtype() =~# '[/?]' ?  symbols#get('status.cmdwinsearch') : symbols#get('status.cmdwinother')
+endfunc
+
+function sl#messtime() abort
+  return format#timeSince(get(b:, 'mayhem_lastupdated', 0))
+endfunc
+
+"
+" quickfix
+"
+function! sl#qf() abort
+  return getbufvar(bufnr(), 'mayhem_quickfix_title', '[Quickfix]')
+endfunc
+
 function! sl#qftitle() abort
   return get(w:, 'quickfix_title', 'quickfix list')
 endfunc

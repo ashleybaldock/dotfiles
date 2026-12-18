@@ -1,7 +1,12 @@
 echo popup_create('popped', #{line:'cursor', col:'cursor', pos:'topleft', posinvert:0, fixed:0, flip:1, maxheight:5,minheight:1,maxwidth:10,minwidth:4,title:'up',wrap:1,highlight:'Comment',borderhighlight:['Conceal'],padding:[1,1,1,1],border:[1,1,1,1],borderchars:['-','𐔃','╶','𐔠','𐔏','𐔕','╯','𐔦'],drag:1,resize:1,mask:[[2,-2,2,-2]]})
 
- h:'1,10',w:'4,10'
- h:',10',w:'4,'
+echo popup_create('', #{line:'cursor', col:'cursor', pos:'topleft', posinvert:0, fixed:0, flip:1, maxheight:5,minheight:1,maxwidth:10,minwidth:4,title:'up',wrap:1,highlight:'Comment',borderhighlight:['Identifier'],padding:[1,1,1,1],border:[1,1,1,1],borderchars:['􀅃','􀅆','􀅄','􀅅','􀄮','􀄯','􀄱','􀄰'],drag:1,resize:1,mask:[[2,-2,2,-2]]})
+
+
+
+
+ " h:'1,10',w:'4,10'
+ " h:',10',w:'4,'
 
 let s:borders = #{
   \ thinsharp: #{
@@ -46,25 +51,26 @@ let s:borders = #{
 " │    win􀆃22 􂇏 x,y           │
 " │  􂠹 33   􂠷 22         │
 " ╰────────────────────╯
-func MyFilter(popwid, key)
+function! pop#pop(popwid, key) abort
   if a:key == "\<LeftMouse>"
+    " Click location
     let mpos = getmousepos()
-    let ev_x = get(mpos, 'screencol')
-    let ev_y = get(mpos, 'screenrow')
+    let screen_x = get(mpos, 'screencol')
+    let screen_y = get(mpos, 'screenrow')
     let ev_wid = get(mpos, 'winid')
-    let ev_wix = get(mpos, 'wincol')
-    let ev_wiy = get(mpos, 'winrow')
+    let win_x = get(mpos, 'wincol')
+    let win_y = get(mpos, 'winrow')
     let line = get(mpos, 'line')
     let column = get(mpos, 'column')
     let coladd = get(mpos, 'coladd')
 
     " Click was on a window (if not, probably command line)
-    let overwin = evtwid > 0
+    let overwin = ev_wid > 0
     " Click was on this popup
-    let over = evtwid == a:popwid
+    let over = ev_wid == a:popwid
     " Highest popup at click location
-    let locwid = popup_locate(srow, scol)
-    let locmismatch = locwid > 0 && locwid != evtwid
+    let loc_wid = popup_locate(win_x, win_y)
+    let loc_mismatch = loc_wid > 0 && loc_wid != ev_wid
     " Click was on a line between windows
     let oversep = line == 0 || column == 0
 
@@ -97,7 +103,7 @@ func MyFilter(popwid, key)
   return 0
 endfunc
 
-function propup()
+function pop#propup()
 	call prop_type_add('propup', {})
 
 endfunc

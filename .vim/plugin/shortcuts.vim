@@ -100,22 +100,23 @@ nnoremap §u\ "=char#code()Pl
 " Add Combining: 
 " ▌️ 􀆕 0 ▐️────▷ C⃝ i⃝ r⃝ c⃝ l⃝ e⃝  
 nnoremap º a⃝ <Esc>h
-xnoremap º <Cmd>keepjumps keeppatterns s/\(\_^\s*["#]\s*\)\?.\{-}\zs\%V\S\ze.\{-}/\0⃝ /g<CR><Cmd>nohlsearch<CR>
+xnoremap º <Cmd>keepjumps keeppatterns s/\(\_^\s*["#]\s*\)\?.\{-}\zs\%V\S/\0⃝ /ge<CR><Cmd>noh<CR>
 "
 " ▌️􀆝􀆕 0▐️────▷ S⃞ q⃞ u⃞ a⃞ r⃞ e⃞ 
 nnoremap ‚ a⃞ <Esc>h
-xnoremap ‚ <Cmd>keepjumps keeppatterns s/\(\_^\s*["#]\s*\)\?.\{-}\zs\%V\S\ze.\{-}/\0⃞ /g<CR><Cmd>keepjumps keeppatterns nohlsearch<CR>
+xnoremap ‚ <Cmd>keeppatterns s/\(\_^\s*["#]\s*\)\?.\{-}\zs\%V\S/\0⃞ /g<CR><Cmd>noh<CR>
+" xnoremap ‚ <Cmd>keeppatterns s/\(\_^\s*["#]\s*\)\?.\{-}\zs\%V\S/\0⃞ /g<CR><Cmd>noh<CR>
 "
 " ▌️ 􀆕 - ▐️────▷ U̲n̲d̲e̲r̲l̲i̲n̲e̲
 nnoremap – a̲<Esc>
 " ▌️ 􀆕 - ▐️────▷ U̲n̲d̲e̲r̲l̲i̲n̲e̲ visual selection, skip leading/trailing w̲h̲i̲t̲e̲s̲p̲a̲c̲e̲
-xnoremap – <Cmd>let s = winsaveview()<CR><Cmd>keepjumps keeppatterns s/\%V\(\_^\s*["#]\s*\)\?.\{-}\zs\S\ze.\{-}\%V/\0̲/g<CR><Cmd>nohlsearch<CR><Cmd>call winrestview(s)<CR>
+xnoremap – <Cmd>let s = winsaveview()<CR><Cmd>keepjumps keeppatterns s/\%V\(\_^\s*["#]\s*\)\?.\{-}\zs\S\ze.\{-}\%V/\0̲/g<CR><Cmd>noh<CR><Cmd>call winrestview(s)<CR>
 "
 " ▌️􀆝􀆕 -▐️──▷ O̅v̅e̅r̅l̅i̅n̅e̅
 nnoremap — a̅<Esc>
 " ▌️􀆝􀆕 -▐️──▷ Overline visual selection, skip leading/trailing whitespace
-xnoremap — :keeppatterns s/\%V\(^"\s*\)\?\S\{-}\zs\S\ze\S\{-}/\0̅/g<CR><Cmd>nohlsearch<CR> 
-"<Cmd>nohlsearch<CR> 
+xnoremap — :keeppatterns s/\%V\(^"\s*\)\?\S\{-}\zs\S\ze\S\{-}/\0̅/g<CR><Cmd>nohlsearch<CR>
+"
 " nno̅r̅e̅m̅a̅p <p̅l̅u̅g̅> a꛱<Esc><Cmd>RepeatMove<CR>
 " nno̅r̅e̅m̅ap <plug> a꛰<Esc><Cmd>R̲̅̅epeatMove<CR>
 "
@@ -130,15 +131,15 @@ xnoremap — :keeppatterns s/\%V\(^"\s*\)\?\S\{-}\zs\S\ze\S\{-}/\0̅/g<CR><Cmd>n
 " ▌️􀆕 =︎▐️──▷ ────▷ V️️a️r️i️a️t️i️o️n️ S️e️l️e️c️t️o️r️ 1️6️ + RepeatMove
 nnoremap ≠ a️<Esc>h<Cmd>RepeatMove<CR>
 " ▌️􀆕 =︎▐️──▷ Add V️️a️r️i️a️t️i️o️n️ S️e️l️e️c️t️o️r️ 1️6️  to all non-whitespace in visual area
-xnoremap ≠ :keeppatterns s/\%V\(^"\s*\)\?\S\{-}\zs\S\ze\S\{-}/\0️/g<CR><Cmd>nohlsearch<CR> 
+xnoremap ≠ :keeppatterns s/\%V\(^"\s*\)\?\S\{-}\zs\S\ze\S\{-}/\0️/g<CR><Cmd>noh<CR>
 " ▌️􀆝􀆕 =︎▐️──▷ V︎a︎r︎i︎a︎t︎i︎o︎n︎ S︎e︎l︎e︎c︎t︎o︎r︎ 1︎5︎ + RepeatMove
 nnoremap ± a︎<Esc>h<Cmd>RepeatMove<CR>
 " ▌️􀆝􀆕 =︎▐️──▷ Add V︎a︎r︎i︎a︎t︎i︎o︎n︎ S︎e︎l︎e︎c︎t︎o︎r︎ 1︎5︎ to all non-whitespace in visual area
-xnoremap ± :keeppatterns s/\%V\(^"\s*\)\?\S\{-}\zs\S\ze\S\{-}/\0︎/g<CR><Cmd>nohlsearch<CR> 
+xnoremap ± :keeppatterns s/\%V\(^"\s*\)\?\S\{-}\zs\S\ze\S\{-}/\0︎/g<CR><Cmd>noh<CR>
 
 " Remove Combining:
 " ▌️􀆕 􀆛▐️──▷ Remove last combining character (like x)                           TODO
-nnoremap <M-BS> <Cmd><CR>
+nnoremap <M-BS> <Nop>
 xnoremap <M-BS> <Nop>
 " ▌️􀆝􀆕 􀆛▐️──▷ Remove first combining character (unlike x)                      TODO
 nnoremap <M-S-BS> <Nop>
@@ -156,9 +157,9 @@ nnoremap   <Esc>h<Cmd>RepeatMove<CR>
 " ▌️𝙣=️𝟣❙ 􀆝􀆕 􁁺 ▐️──▷ Remove (up to) 𝙣 space(s) + RepeatMove
 nnoremap   <Esc>h<Cmd>RepeatMove<CR>
 " ▌️𝙣=️𝟣❙   􀆕 􁁺 ▐️──▷ Add 𝙣 space(s) after each group of \W in visual area TODO
-xnoremap   :keeppatterns s/\%V\(^"\s*\)\?\S\{-}\zs\S\ze\S\{-}/\0️/g<CR><Cmd>nohlsearch<CR> 
+xnoremap   :keeppatterns s/\%V\(^"\s*\)\?\S\{-}\zs\S\ze\S\{-}/\0️/g<CR><Cmd>noh<CR>
 " ▌️𝙣=️𝟣❙ 􀆝􀆕 􁁺 ▐️──▷ Remove (up to) 𝙣 space(s) from each \W group in visual area TODO
-xnoremap   :keeppatterns s/\%V\(^"\s*\)\?\S\{-}\zs\S\ze\S\{-}/\0️/g<CR><Cmd>nohlsearch<CR> 
+xnoremap   :keeppatterns s/\%V\(^"\s*\)\?\S\{-}\zs\S\ze\S\{-}/\0️/g<CR><Cmd>noh<CR>
 
 " ▌️ 􀆕 E ▐️──▷ Replace word with last yanked (e.g. via yiw)
 " nnoremap ´ ciw<c-r>0<Esc><Cmd>undojoin | yanked<CR>
@@ -853,7 +854,11 @@ xnoremap <expr> gj mode() ==# "v" ? "j"  : "gj"
 xnoremap <expr> k  mode() ==# "v" ? "gk" : "k"
 xnoremap <expr> gk mode() ==# "v" ? "k"  : "gk"
 " Disarm trap
-xnoremap u <Nop>
+silent! xunmap u
+" 
+xnoremap u <Cmd>undo<CR>
+"
+xnoremap <C-r> <Cmd>redo<CR>
 
 " 
 " Selection:

@@ -39,18 +39,8 @@ let g:mayhem.symbols_S = get(g:mayhem, 'symbols_S', {})
 let g:mayhem.symbols_8 = get(g:mayhem, 'symbols_8', {})
 let g:mayhem.symbols_A = get(g:mayhem, 'symbols_A', {})
 
-function FName() abort
-  return expand('%:t:r')
-endfunc
-function FDotExt() abort
-  let ext = expand('%:e')
-  return ext == '' ? '' : '.' .. ext
-endfunc
 
 
-function ChDiag() abort
-  return sl#getCN(b:, 'sl_cache_diag', ['D?', 'DN'])
-endfunc
 "
 " 􀋙⃞︎   􀋝⃞︎  􀋙️⃝ 􀋝️⃝ 􁄤️⃝
 "
@@ -112,11 +102,10 @@ endfunc
 " 􀛨 􀺸 􀺶 􀛩︎⃫ 􀛪︎̴ 􀢋︎̻
 "
 " 􀛨 􀺸 􀺶️̷ 􀛩️̷ 􀛪️̷ 􀢋️͍
-" 􀛨︎̷ 􀺸︎̷ 􀺶 􀛩︎̷ 􀛪︎̷ 􀢋︎
-"          􀛩︎̸ 􀛪︎̸ 
+" 􀛨︎̷ 􀺸︎̷ 􀺶⃞ 􀛩︎̷ 􀛪︎̷ 􀢋︎
+"⃞⃞⃞          􀛩︎̸ 􀛪︎̸ 
 "          􀛩️̸ 􀛪️̸     ˥˸˞˞ ˞˜˝˟̶ ˟̲̱ ˠˡʔ̤︎ʔ̤️ʔ️̣??︎?️ˢˣ˭˭˹˺˻˼˽˾ˑːˌ̍̍ˌ̍̎ˌ̎̍ˌ̏̀ˌˍˍ˴˵˶ˤ̣˙̣˚̣ˀ̣ˁ̣
-"       ȸȹ Ɂ ɂ ɜɛɞ ǂǀǁǃ Ʃ¿¡··ￌﾼﾧﾡￆｰｰﾐﾐﾆﾆﾍﾉￓￚￛ￣ￆￌ····           ʅʃʈʃɼʅ ʃʮ ʗʗ️C️   ʪʫʩʣʤʥ ʦ ʧ ʭ
-"
+"       ȸȹ Ɂ ɂ ɜɛɞ ǂǀ⃞ǁǃ Ʃ¿¡··ￌﾼﾧﾡￆｰｰﾐﾐﾆﾆﾍﾉￓￚￛ￣ￆￌ····           ʅ⃝  ʃ ʈ⃞ ʃɼʅ ʃʮ ʗʗ️C️   ʪʫʩʣʤʥ ʦ ʧ ʭ
 "􀺶︎̵􀺶︎̶􀺶︎̻􀺶︎̱􀺶︎̲􀺶︎̳􀺶︎̰􀺶︎̬􀺶︎̭􀺶︎̮􀺶︎̝􀺶︎̽􀺶︎̿􀺶︎͇ 􀺶︎͢ 􀺶︎͛ 􀺶︎͙ 􀺶︎͡ 􀺶︎͠ 􀺶︎͜ 􀺶︎͝ 􀺶︎͐ 􀺶︎̪ 􀺶︎̟ 􀺶︎̄􀺶︎̅􀺶︎᷍  􀺶︎ᷛ􀺶︎᷄􀺶︎᷏􀺶︎􀺶︎⃜⃜⃜⃜⃜⃜⃜⃜︦􀺶︎︦􀺶︎︭􀺶︎
 "􀺶️̵􀺶️̶􀺶️̻􀺶️̲􀺶️̲􀺶️̳􀺶️̰􀺶️̬􀺶️̭􀺶️̮􀺶️̝􀺶️̽􀺶️̿􀺶️͇ 􀺶️͢ 􀺶️͛ 􀺶️͙ 􀺶️͡ 􀺶️͠ 􀺶️͜ 􀺶️͝ 􀺶️͐ 􀺶️̪ 􀺶️̟ 􀺶️̄􀺶️̅􀺶️᷍  􀺶️ᷛ􀺶️᷄􀺶️᷏􀺶️􀺶️􀺶️︦􀺶️︭􀺶️
 "   􀓶️⃝  􀔕️⃝  􀔴️⃝  􀕓️⃝                         􀛨         
@@ -248,16 +237,11 @@ let g:mayhem.symbols_A.git = {
       \}
 "  􀖄️⃝ 􀖅️⃝ 􀙠️⃝ 􀙡️⃝
 "   $   stashes          􀐆️⃞   􀫝️⃞   􀠧︎⃝  􀓔⃞️  􁊓⃞︎  􀼳 􀴨 
-"                                             􀖄️⃞ 􀖄️⃝ 􀖄️⃤ 
-"                                             􀖅️⃞ 􀖅️⃝ 􀖅️⃤ 
-"                                             􀙡️⃞ 􀙡️⃝ 􀙡️⃤
-"                                             􀙠️⃞ 􀙠️⃝ 􀙠️⃤
-"
-"                                             
-"                                             􀖄⃤ 􀖅⃤  􀙡⃤ 􀙠⃤
-"                                             􀖄⃟ 􀖅⃟ 􀙡⃟ 􀙠⃟️
-"                                             􀖄⃤︎ 􀖅⃤︎  􀙡⃤︎ 􀙠⃤︎
-"                                             􀖄⃠️ 􀖅⃠️  􀙡⃠️ 􀙠⃠️
+"    􀖄️⃞ 􀖄️⃝ 􀖄️⃤  􀖄⃤ 􀖅⃤  􀙡⃤ 􀙠⃤  
+"    􀖅️⃞ 􀖅️⃝ 􀖅️⃤  􀖄⃟ 􀖅⃟ 􀙡⃟ 􀙠⃟️   
+"    􀙡️⃞ 􀙡️⃝ 􀙡️⃤  􀖄⃤︎ 􀖅⃤︎  􀙡⃤︎ 􀙠⃤︎
+"    􀙠️⃞ 􀙠️⃝ 􀙠️⃤  􀖄⃠️ 􀖅⃠️  􀙡⃠️ 􀙠⃠️
+"                                            
 "   %   untracked files
 " 􀙡branch, relative to upstream
 "     !       􀃮  problem
@@ -267,11 +251,6 @@ let g:mayhem.symbols_A.git = {
 " >   >   ❯   􀯇  ahead        􀐇 staged   (+)
 " z   ~   ◇   􀐉  diverged   
 " =   =       􀐅  in sync
-
-" Get latest cached git status
-function ChGit()
-  return sl#getCN(b:, 'sl_cache_git', ['G?', 'GN'])
-endfunc
 
 " Update cached git status
 " TODO - add detailed git status info
@@ -374,73 +353,10 @@ let g:mayhem.symbols_A.status = {
       \ 'cmdwinother'  : 'cmd',
       \ }
 
-function RO() abort
-  return &readonly ? symbols#get('status.readonly') : ""
-endfunc
-
-function Modified() abort
-  return ['%{&modifiable?&modified?"',
-        \ symbols#get('status.modified') .. ' ',
-        \ '":"":"',
-        \ symbols#get('status.nomodifiable') .. ' ',
-        \ '"}']->join('')
-endfunc
-
-function CheckUtf8() abort
-  return &fenc !~ "^$\\|utf-8" || &bomb ? symbols#get('status.fencnot8') : ""
-endfunc
-
-function CheckScb() abort
-  return &scrollbind ? symbols#get('status.scrollbind') : ""
-endfunc
-
-function CheckFF() abort
-  return &fileformat == "unix" ? "" : symbols#get('status.ffnotnix')
-endfunc
-
-function TermPaused() abort
-  return mode() =~# 'n' ?  symbols#get('status.termpause') : symbols#get('status.termplay')
-endfunc
-
-function DiffWith() abort
-  return getbufvar(bufnr(), 'mayhem_diff_with', '')
-endfunc
-"
-" : > / ? @ - =
-"
-function CmdWinType() abort
-  return getcmdtype() =~# '[/?]' ?  symbols#get('status.cmdwinsearch') : symbols#get('status.cmdwinother')
-endfunc
-
-
-function ChQuickfix() abort
-  return getbufvar(bufnr(), 'mayhem_quickfix_title', '[Quickfix]')
-endfunc
-
-" 0/anything and 2/n are usual
-function Conceal() abort
-  return (&conceallevel == 0 || (&conceallevel == 2 && &concealcursor !~ "[vic]")) ? ""
-        \ : (["", "➊", "➁", "➌"][&conceallevel] .. (&concealcursor =~ "[vic]" ? "!" : ""))
-endfunc
-
 " TODO status indicators for:
 "      - autocmds active
 "       - syntax refresh on save
 
-" Get cached search count
-function ChSearch() abort
-  return v:hlsearch ? sl#getCN(b:, 'sl_cache_search', ['', '']) : ''
-endfunc
-
-" Get cached filename
-function ChFName() abort
-  return sl#getCN(b:, 'sl_cached_filename', [expand('%'),expand('%')])
-endfunc
-
-" Get cached file info
-function ChFInfo() abort
-  return sl#getCN(b:, 'sl_cached_fileinfo', ['', ''])
-endfunc
 
 function s:Update_WinSize() abort
   call s:SetStatusVars()
@@ -453,13 +369,6 @@ function s:Update_WinSize() abort
   else
     let b:mayhem.sl_cached_winsize = ['','']
   endif
-endfunc
-function ChWinSz() abort
-  return sl#getCN(b:, 'sl_cached_winsize', ['', ''])
-endfunc
-
-function MessTime() abort
-  return format#timeSince(get(b:, 'mayhem_lastupdated', 0))
 endfunc
 
 function s:Update_FileInfo() abort
@@ -477,21 +386,21 @@ function s:Update_FileInfo() abort
         " \𝐧𝐚𝐦𝐞𝐥𝐞𝐬𝐬 𝔫𝔞𝔪𝔢𝔩𝔢𝔰𝔰 𝖓𝖆𝖒𝖊𝖑𝖊𝖘𝖘 𝘯𝘢𝘮𝘦𝘭𝘦𝘴𝘴 𝚗𝚊𝚖𝚎𝚕𝚎𝚜𝚜
     let b:mayhem.sl_cached_filename = format#CN([
       \'%#SlFNoName⸮#𝑛𝑎𝑚𝑒𝑙𝑒𝑠𝑠%* ',
-      \'%{%Modified()%}'
+      \'%{%sl#modif()%}'
       \])
   else
     if mayhem#fileTypeMatchesExt(type, expand('%'))
       let b:mayhem.sl_cached_filename = format#CN([
-        \'%{%RO()%}',
+        \'%{%sl#ro()%}',
         \'%#SlFName⸮#' .. name .. '.%#SlFTypExt⸮#' .. ext .. '%* ',
-        \'%{%Modified()%}',
+        \'%{%sl#modif()%}',
         \'%#SlFPath⸮#' .. hint .. '%*',
         \])
     else
       let b:mayhem.sl_cached_filename = format#CN([
-            \'%{%RO()%}',
+            \'%{%sl#ro()%}',
             \'%#SlFName⸮#' .. tail .. '%* ',
-            \'%{%Modified()%}',
+            \'%{%sl#modif()%}',
             \])
     endif
   endif
@@ -541,36 +450,36 @@ function s:UpdateStatuslines() abort
         \ ? '%#SlSep⸮#❮%=❮%*' : '%#SlSep⸮#%=%*'
 
   let g:mayhem['sl_norm'] = format#CN([
-        \'%{%ChWinSz()%}',
-        \'%{%ChGit()%}',
-        \' %{%ChFName()%} ',
+        \'%{%cc#winsz()%}',
+        \'%{%cc#git()%}',
+        \' %{%cc#fname()%} ',
         \'%<',
         \eq,
-        \' %{%ChSearch()%}',
+        \' %{%cc#search()%}',
         \eq,
-        \'%( %#SlFlag⸮#%{%CheckUtf8()%}%{%CheckFF()%}%*%)',
-        \'%( %#SlHint⸮#%{%Conceal()%}%{%CheckScb()%}%*%)',
-        \' %{%ChFInfo()%}',
+        \'%( %#SlFlag⸮#%{%sl#utf8()%}%{%sl#ff()%}%*%)',
+        \'%( %#SlHint⸮#%{%sl#conc()%}%{%sl#scbd()%}%*%)',
+        \' %{%cc#finfo()%}',
         \' %{%ScrollHint()%}',
-        \' %{%ChDiag()%}',
+        \' %{%cc#diag()%}',
         \])
 
   let g:mayhem['sl_diff_left'] = format#CN([
         \symbols#get('status.diffing'),
-        \' %{%ChFName()%} ',
+        \' %{%cc#fname()%} ',
         \'%<',
         \eq,
-        \' %{%ChSearch()%}',
+        \' %{%cc#search()%}',
         \eq,
         \symbols#get('status.diffleft'),
         \])
   let g:mayhem['sl_diff_right'] = format#CN([
         \symbols#get('status.diffright'),
         \eq,
-        \'%#SlFDfSvNm⸮#◀︎╸diff,with:%{%DiffWith()%}%* ',
-        \' %{%ChFInfo()%}',
+        \'%#SlFDfSvNm⸮#◀︎╸diff,with:%{%sl#diffw()%}%* ',
+        \' %{%cc#finfo()%}',
         \' %{%ScrollHint()%}',
-        \' %{%ChDiag()%}',
+        \' %{%cc#diag()%}',
         \])
 
   let g:mayhem['sl_prev'] = format#CN([
@@ -585,12 +494,12 @@ function s:UpdateStatuslines() abort
   let g:mayhem['sl_help'] = format#CN([
         \'%#SlInfo⸮#',
         \symbols#get('status.help'),
-        \' %{%FName()%}',
-        \'%#SlHint⸮#%{%FDotExt()%}',
+        \' %{%sl#fname()%}',
+        \'%#SlHint⸮#%{%sl#fdotx()%}',
         \eq,
         \'%<',
         \eq,
-        \' %-10.30(%{%ChSearch()%}%)',
+        \' %-10.30(%{%cc#search()%}%)',
         \eq,
         \'%(',
         \'%#SlHint⸮# help ',
@@ -599,7 +508,7 @@ function s:UpdateStatuslines() abort
         \])
 
   let g:mayhem['sl_term'] = format#CN([
-        \'%#SlTerm⸮#%{%TermPaused()%} %-f%*',
+        \'%#SlTerm⸮#%{%sl#termpause()%} %-f%*',
         \'%<',
         \eq,
         \' %#SlTerm⸮#%(%l,%c%V%)%* ',
@@ -607,7 +516,7 @@ function s:UpdateStatuslines() abort
         \])
 
   let g:mayhem['sl_cmdwin'] = format#CN([
-        \'%#SlTerm⸮#%{%TermPaused()%} %-f%*',
+        \'%#SlTerm⸮#%{%sl#termpause()%} %-f%*',
         \'%<',
         \eq,
         \' %#SlTerm⸮#%(%l,%c%V%)%* ',
@@ -615,9 +524,9 @@ function s:UpdateStatuslines() abort
         \])
 
   let g:mayhem['sl_messages'] = format#CN([
-        \'%{%ChWinSz()%}%#SlMessI⸮#􀤏%* %#SlMess⸮#Messages%*',
+        \'%{%cc#winsz()%}%#SlMessI⸮#􀤏%* %#SlMess⸮#Messages%*',
         \eq,
-        \'%#SlHint⸮#updated: %{%MessTime()%} ago%* ',
+        \'%#SlHint⸮#updated: %{%sl#messtime()%} ago%* ',
         \' %{%ScrollHint()%}',
         \' %#SlMessI⸮# %*'
         \])
@@ -651,10 +560,10 @@ function s:UpdateStatuslines() abort
   "       \ '%#SlHomeN#HOME Vim Mayhem%*%<%=%#SlHmRtN#%*']
   " Home:
   let g:mayhem['sl_home'] = format#CN([
-        \'%{%ChWinSz()%}%#SlHomeL⸮#􁘲  Vim Mayhem%*',
+        \'%{%cc#winsz()%}%#SlHomeL⸮#􁘲  Vim Mayhem%*',
         \eq,
         \'%<',
-        \' %{%ChSearch()%}',
+        \' %{%cc#search()%}',
         \eq,
         \'%#SlHomeM⸮#%*',
         \eq,

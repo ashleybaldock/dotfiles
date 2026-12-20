@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          Utils for Userscripts
 // @namespace     mayhem
-// @version       1.1.341
+// @version       1.1.351
 // @author        flowsINtomAyHeM
 // @downloadURL   http://localhost:3333/vm/util.user.js
 // @exclude-match *
@@ -30,10 +30,7 @@ class DefaultedMap extends Map {
     this.#defaultValue = defaultValue;
   }
   get(key) {
-    const valueOrUndefined = super.get(key);
-    return valueOrUndefined === undefined
-      ? this.#defaultValue
-      : valueOrUndefined;
+    return super.has(key) ? super.get(key) : this.#defaultValue;
   }
 }
 /**
@@ -200,186 +197,153 @@ const {
   setRegisteredCSSProperty,
   getRegisteredCSSProperty,
 } = (({ window }) => {
-  const registeredCSSProps = new Map();
+  const propertyWrapper = (({ window, console, document }) => {
+    const registeredCSSProps = new Map();
 
-  const prefixedNames = (_name) => {
-    const name = /^--/.test(_name) ? _name : `--${_name}`;
-    const s_name = `--s-${name.slice(2)}`;
-    return { name, s_name };
-  };
+    const prefixedNames = (_name) => {
+      const name = /^--/.test(_name) ? _name : `--${_name}`;
+      const s_name = `--s-${name.slice(2)}`;
+      return { name, s_name };
+    };
 
-  const cssCalcInfinity = ({ value: v, unit: u }) =>
-    v >= Number.POSITIVE_INFINITY
-      ? `calc(Infinity${u !== undefined ? ` * 1${u}` : ''})`
-      : v <= Number.NEGATIVE_INFINITY
-        ? `calc(-Infinity${u !== undefined ? ` * 1${u}` : ''})`
-        : `${v}${u}`;
+    const cssCalcInfinity = ({ value: v, unit: u }) =>
+      v >= Number.POSITIVE_INFINITY
+        ? `calc(Infinity${u !== undefined ? ` * 1${u}` : ''})`
+        : v <= Number.NEGATIVE_INFINITY
+          ? `calc(-Infinity${u !== undefined ? ` * 1${u}` : ''})`
+          : `${v}${u}`;
 
-  const parseNumericValue = (v, defaultunit = '') =>
-    [
-      ...`${v}`.matchAll(
-        /(?<valstr>-?\d*\.*\d+(?<exponent>e-?\d+)?)(?<unit>\D*$)/g,
-      ),
-    ].map(({ groups: { valstr, ...args } }) => ({
-      unit: defaultunit,
-      valstr,
-      float: parseFloat(valstr),
-      integer: parseInt(valstr),
-      ...args,
-    }))[0];
-
-  const syntaxFormats = new DefaultedMap(
-    (v) => `${v}`,
-    [
-      ['<time>', (v) => `${cssCalcInfinity(parseNumericValue(v, 'ms'))}`],
+    const parseNumericValue = (v, defaultunit = '') =>
       [
-        '<integer>',
-        (v) => `${cssCalcInfinity(parseNumericValue(v).toFixed(1))}`,
+        ...`${v}`.matchAll(
+          /(?<valstr>-?\d*\.*\d+(?<exponent>e-?\d+)?)(?<unit>\D*$)/g,
+        ),
+      ].map(({ groups: { valstr, ...args } }) => ({
+        unit: defaultunit,
+        valstr,
+        float: parseFloat(valstr),
+        integer: parseInt(valstr),
+        ...args,
+      }))[0];
+
+    const syntaxFormats = new DefaultedMap(
+      (v) => `${v}`,
+      [
+        ['<time>', (v) => `${cssCalcInfinity(parseNumericValue(v, 'ms'))}`],
+        [
+          '<integer>',
+          (v) => `${cssCalcInfinity(parseNumericValue(v).toFixed(1))}`,
+        ],
+        ['<number>', (v) => `${cssCalcInfinity(parseNumericValue(v))}`],
+        ['<string>', (v) => quoteunquoted`${v}`],
       ],
-      ['<number>', (v) => `${cssCalcInfinity(parseNumericValue(v))}`],
-      ['<string>', (v) => quoteunquoted`${v}`],
-    ],
-  );
+    );
 
-  const propertyWrapper = ({ name: _name, ...args }) => {
-    const { name, s_name } = prefixedNames(_name);
+    return ({ name: _name, ...args }) => {
+      const { name, s_name } = prefixedNames(_name);
 
-    if (!registeredCSSProps.has(name)) {
-      let _existing = false;
+      if (!registeredCSSProps.has(name)) {
+        let _existing = false;
 
-      registeredCSSProps.add(
-        name,
-        (({
-          name: _name,
-          on: _on = document.documentElement,
-          syntax: _syntax,
-          inherits: _inherits,
-          initialValue: _initialValue,
-          asString: _asString = (s) => `${s}`,
-        }) => {
-          const getRegisteredCSSPropertyValue = (on = _on) =>
-            window.getComputedStyle(on).getPropertyValue(name);
-
-          const setRegisteredCSSPropertyValue = ({
-            on = _on,
-            newValue,
-            asString = _asString,
+        registeredCSSProps.set(
+          name,
+          (({
+            name: _name,
+            on: _on = document.documentElement,
+            syntax: _syntax,
+            inherits: _inherits,
+            initialValue: _initialValue,
+            asString: _asString = (s) => `${s}`,
           }) => {
-            let output = syntaxFormats.get(syntax)(newValue),
-              s_output = `'${asString(output)}'`;
+            const getRegisteredCSSPropertyValue = (on = _on) =>
+              window.getComputedStyle(on).getPropertyValue(name);
 
-            on.style.setProperty(name, output);
-            on.style.setProperty(s_name, s_output);
-          };
+            const setRegisteredCSSPropertyValue = ({
+              on = _on,
+              newValue,
+              asString = _asString,
+            }) => {
+              let output = syntaxFormats.get(_syntax)(newValue),
+                s_output = `'${asString(output)}'`;
 
-          return {
-            get value() {
-              return getRegisteredCSSPropertyValue();
-            },
-            set value(newValue) {
-              setRegisteredCSSPropertyValue({ name, newValue });
-            },
+              on.style.setProperty(name, output);
+              on.style.setProperty(s_name, s_output);
+            };
 
-            get name() {
-              return name;
-            },
-            get inherits() {
-              return _inherits;
-            },
-            get syntax() {
-              return _syntax;
-            },
-            get initialValue() {
-              return _initialValue;
-            },
+            return {
+              get value() {
+                return getRegisteredCSSPropertyValue();
+              },
+              set value(newValue) {
+                setRegisteredCSSPropertyValue({ name, newValue });
+              },
 
-            set asString(newValue) {
-              _asString = newValue;
-            },
+              get name() {
+                return name;
+              },
+              get inherits() {
+                return _inherits;
+              },
+              get syntax() {
+                return _syntax;
+              },
+              get initialValue() {
+                return _initialValue;
+              },
 
-            get existing() {
-              return _existing;
-            },
+              set asString(newValue) {
+                _asString = newValue;
+              },
 
-            set on(newValue) {
-              _on = newValue;
-            },
+              get existing() {
+                return _existing;
+              },
 
-            set: (newValue, { on = _on } = {}) => {
-              setRegisteredCSSPropertyValue({ name, newValue, on });
-              /* TODO if on differs, return new wrapper */
-              return this;
-            },
-            get: ({ on = _on } = {}) => {
-              return getRegisteredCSSPropertyValue(on);
-            },
-          };
-        })({ name, ...args }),
-      );
+              set on(newValue) {
+                _on = newValue;
+              },
 
-      try {
-        window.CSS.registerProperty(property);
-      } catch (InvalidModificationError) {
-        _existing = false;
-        console.warn(
-          `addRegisteredCSSProperty: attempt to redefine property '${property.name}' failed`,
+              set: (newValue, { on = _on } = {}) => {
+                setRegisteredCSSPropertyValue({ name, newValue, on });
+                /* TODO if on differs, return new wrapper */
+                return this;
+              },
+              get: ({ on = _on } = {}) => {
+                return getRegisteredCSSPropertyValue(on);
+              },
+            };
+          })({ ...args, name }),
         );
-      }
-    }
 
-    return registeredCSSProps.get(name);
-  };
+        try {
+          window.CSS.registerProperty(registeredCSSProps.get(name));
+        } catch (InvalidModificationError) {
+          _existing = false;
+          console.warn(
+            `propertyWrapper: attempt to redefine property '${name}' failed`,
+          );
+        }
+      }
+
+      return registeredCSSProps.get(name);
+    };
+  })({ window, console, document });
 
   const addRegisteredCSSProperty = ({
-    name: _name,
+    name,
     syntax = '*',
     inherits = false,
     initialValue = 'none',
-  }) => {
-    const { name, s_name } = prefixedNames(_name);
-
-    if (!registeredCSSProps.has(name)) {
-      const property = propertyWrapper({
-        name,
-        added: true,
-        syntax,
-        inherits,
-        initialValue,
-      });
-      try {
-        window.CSS.registerProperty(property);
-        registeredCSSProps.add(name);
-      } catch (InvalidModificationError) {
-        console.warn(
-          `addRegisteredCSSProperty: attempt to redefine property '${property.name}' failed`,
-        );
-        registeredCSSProps.add(
-          name,
-          propertyWrapper({
-            name,
-            added: false,
-            syntax,
-            inherits,
-            initialValue,
-          }),
-        );
-      }
-    }
-    return registeredCSSProps.get(name);
-  };
-
-  /* TODO return on-specific wrapper */
-  const getRegisteredCSSProperty = ({
-    on = document.documentElement,
-    name,
-    ...args
   }) =>
-    registeredCSSProps.has(name)
-      ? registeredCSSProps.get(prefixedNames(name))
-      : addRegisteredCSSProperty({ on, name, ...args });
+    propertyWrapper({
+      name,
+      syntax,
+      inherits,
+      initialValue,
+    });
 
   const setRegisteredCSSProperty = (args) =>
-    getRegisteredCSSProperty(args).set(args.value, args);
+    addRegisteredCSSProperty(args).set(args.value, { on: args.on });
 
   return {
     /**
@@ -387,6 +351,7 @@ const {
      *
      */
     addRegisteredCSSProperty,
+    getRegisteredCSSProperty: addRegisteredCSSProperty,
     /**
      * update value of registered custom CSS property
      *
@@ -402,7 +367,6 @@ const {
      * noString: disable automatic string property generation
      */
     setRegisteredCSSProperty,
-    getRegisteredCSSProperty,
   };
 })({ window: unsafeWindow });
 

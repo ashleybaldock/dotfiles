@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          Utils for Userscripts
 // @namespace     mayhem
-// @version       1.1.351
+// @version       1.1.352
 // @author        flowsINtomAyHeM
 // @downloadURL   http://localhost:3333/vm/util.user.js
 // @exclude-match *
@@ -306,7 +306,7 @@ const {
               set: (newValue, { on = _on } = {}) => {
                 setRegisteredCSSPropertyValue({ name, newValue, on });
                 /* TODO if on differs, return new wrapper */
-                return this;
+                return registeredCSSProps.get(name);
               },
               get: ({ on = _on } = {}) => {
                 return getRegisteredCSSPropertyValue(on);

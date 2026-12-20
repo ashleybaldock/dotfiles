@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          Utils for Userscripts
 // @namespace     mayhem
-// @version       1.1.352
+// @version       1.1.357
 // @author        flowsINtomAyHeM
 // @downloadURL   http://localhost:3333/vm/util.user.js
 // @exclude-match *
@@ -213,28 +213,54 @@ const {
           ? `calc(-Infinity${u !== undefined ? ` * 1${u}` : ''})`
           : `${v}${u}`;
 
-    const parseNumericValue = (v, defaultunit = '') =>
+    const valueAndUnit = (
+      v,
+      { nounit = false, defaultunit = '', fixed, int = false } = {},
+    ) =>
       [
         ...`${v}`.matchAll(
           /(?<valstr>-?\d*\.*\d+(?<exponent>e-?\d+)?)(?<unit>\D*$)/g,
         ),
-      ].map(({ groups: { valstr, ...args } }) => ({
-        unit: defaultunit,
-        valstr,
-        float: parseFloat(valstr),
-        integer: parseInt(valstr),
-        ...args,
-      }))[0];
+      ].map(
+        ({ groups: { valstr, unit, ...other } }) =>
+          new Proxy(
+            {
+              ...other,
+              unit: nounit ? '' : unit || defaultunit,
+              valstr,
+              get value() {
+                return (int ? parseInt(valstr) : parseFloat(valstr)).toFixed(
+                  fixed,
+                );
+              },
+            },
+            {
+              get(target, property) {
+                if (property in target || target.hasOwnProperty(property)) {
+                  return target[property];
+                }
+                return Reflect.get(target, property, receiver);
+              },
+            },
+          ),
+      )[0];
 
     const syntaxFormats = new DefaultedMap(
       (v) => `${v}`,
       [
-        ['<time>', (v) => `${cssCalcInfinity(parseNumericValue(v, 'ms'))}`],
+        [
+          '<time>',
+          (v) => `${cssCalcInfinity(valueAndUnit(v, { defaultunit: 'ms' }))}`,
+        ],
         [
           '<integer>',
-          (v) => `${cssCalcInfinity(parseNumericValue(v).toFixed(1))}`,
+          (v) =>
+            `${cssCalcInfinity(valueAndUnit(v, { fixed: 1, nounit: true }))}`,
         ],
-        ['<number>', (v) => `${cssCalcInfinity(parseNumericValue(v))}`],
+        [
+          '<number>',
+          (v) => `${cssCalcInfinity(valueAndUnit(v, { nounit: true }))}`,
+        ],
         ['<string>', (v) => quoteunquoted`${v}`],
       ],
     );

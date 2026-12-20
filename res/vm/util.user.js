@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          Utils for Userscripts
 // @namespace     mayhem
-// @version       1.1.357
+// @version       1.1.360
 // @author        flowsINtomAyHeM
 // @downloadURL   http://localhost:3333/vm/util.user.js
 // @exclude-match *
@@ -229,13 +229,13 @@ const {
               unit: nounit ? '' : unit || defaultunit,
               valstr,
               get value() {
-                return (int ? parseInt(valstr) : parseFloat(valstr)).toFixed(
-                  fixed,
+                return ((n) => (fixed === undefined ? n : n.toFixed(fixed)))(
+                  int ? parseInt(valstr) : parseFloat(valstr),
                 );
               },
             },
             {
-              get(target, property) {
+              get(target, property, receiver) {
                 if (property in target || target.hasOwnProperty(property)) {
                   return target[property];
                 }

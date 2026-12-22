@@ -692,16 +692,16 @@ nnoremap . :<C-u>execute "norm! " . repeat(".", v:count1)<CR>
 "
 "  Clear: last search highlighting
 "
-nnoremap            §c :nohlsearch<CR>
-nnoremap <silent> <CR> :nohlsearch<CR><CR>
+nnoremap §c <Cmd>nohlsearch<CR>
+nnoremap <silent> <CR> <Cmd>nohlsearch<CR><CR>
 
 " ▌️ :ag ▐️────▷ Command line abbreviation
 " cnoreabbrev ag AckCmd
 
 " akin to q: q/ and q?
-nnoremap q@ :call input('')<CR>
+nnoremap q@ <Cmd>call input('')<CR>
 nnoremap q= "=
-nnoremap q- :insert<CR>
+nnoremap q- <Cmd>insert<CR>
 
 " nnoremap <Leader>a :Ack!<Space>
 " <C-r><C-w> - gets word under cursor

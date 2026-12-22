@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          Utils for Userscripts
 // @namespace     mayhem
-// @version       1.1.362
+// @version       1.1.364
 // @author        flowsINtomAyHeM
 // @downloadURL   http://localhost:3333/vm/util.user.js
 // @exclude-match *
@@ -208,7 +208,7 @@ const {
 
     const unitIfUnit = (u) => `${u === undefined ? '' : ` * 1${u}`}`;
 
-    const cssCalcInfinity = ({ value: v, unit: u }) =>
+    const cssCalcInfinity = ({ value: v, unit: u } = {}) =>
       isNaN(v)
         ? `calc(NaN${unitIfUnit(u)}))`
         : v >= Number.POSITIVE_INFINITY
@@ -265,7 +265,7 @@ const {
           '<number>',
           (v) => `${cssCalcInfinity(valueAndUnit(v, { nounit: true }))}`,
         ],
-        ['<string>', (v) => quoteunquoted`${v}`],
+        ['<string>', (v) => quoteUnquoted`${v}`],
       ],
     );
 

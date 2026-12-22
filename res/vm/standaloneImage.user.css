@@ -1725,9 +1725,7 @@ radial-gradient(closest-side circle at center, #ffff 0%, #ffff 100%);
 /* .selection { */
 /*   outline: var(--px-pixelw) dashed #f00; */
 /*   position: fixed; */
-/*   top: calc(var(--px-imtop) + (var(--minY) * 1px)); */
-/*   left: calc(var(--px-imleft) + (var(--minX) * 1px)); */
-/*   width: calc((var(--maxX) - var(--minX)) * 1px); */
+/*   top: calc(var(--px-imtop) + (var(--minY) * 1px)); */ /*   left: calc(var(--px-imleft) + (var(--minX) * 1px)); */ /*   width: calc((var(--maxX) - var(--minX)) * 1px); */
 /*   height: calc((var(--maxY) - var(--minY)) * 1px); */
 /*   display: flex; */
 /*   --minX: min(var(--Xs), var(--Xe)); */

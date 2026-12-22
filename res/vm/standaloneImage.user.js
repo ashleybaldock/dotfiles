@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Standalone Images
 // @namespace   mayhem
-// @version     1.2.459
+// @version     1.2.463
 // @author      flowsINtomAyHeM
 // @downloadURL http://localhost:3333/vm/standaloneImage.user.js
 // @match       *://*/*
@@ -145,9 +145,8 @@ const initImage = ({
       value: image.naturalHeight,
     });
 
-    canvasOriginal.setAttribute('width', naturalw.value);
-    canvasOriginal.setAttribute('width', `${naturalw.get()}`);
-    canvasOriginal.setAttribute('height', naturalh.value);
+    canvasOriginal.setAttribute('width', image.naturalWidth);
+    canvasOriginal.setAttribute('height', image.naturalHeight);
 
     const ctx = canvasOriginal.getContext('2d');
     ctx.drawImage(image, 0, 0);
@@ -185,8 +184,12 @@ const initImage = ({
         syntax: '<number>',
       });
 
-      const pickedPxX = Math.round(((clientX - left) / width) * naturalw.value);
-      const pickedPxY = Math.round(((clientY - top) / height) * naturalh.value);
+      const pickedPxX = Math.round(
+        ((clientX - left) / width) * image.naturalWidth,
+      );
+      const pickedPxY = Math.round(
+        ((clientY - top) / height) * image.naturalHeight,
+      );
 
       setRegisteredCSSProperty({
         name: '--picked-px-x',

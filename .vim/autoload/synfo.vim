@@ -172,12 +172,28 @@ function! synfo#lineWithPropsFromParts(parts, bufnr, lineconfig = #{}) abort
     " if 'hi' is also set, it is copied and these act as overrides
 
     if mayhem#keysMatch(hi, adhoc, ['guifg', 'guibg', 'guisp'])
-          \ && mayhem#keysMatch(hi.gui, adhoc.gui, ['bold','underline','undercurl','underdouble','underdotted','underdashed','strikethrough','reverse','italic','standout'])
+          \ && mayhem#keysMatch(hi.gui, adhoc.gui, [
+          \ 'bold',
+          \ 'underline',
+          \ 'undercurl',
+          \ 'underdouble',
+          \ 'underdotted',
+          \ 'underdashed',
+          \ 'strikethrough',
+          \ 'reverse',
+          \ 'italic',
+          \ 'standout',
+          \])
       let name = 'synfohi' .. hi.name
       try
         call prop_type_change(name, #{ bufnr: a:bufnr, highlight: hi.name})
       catch /^Vim\%((\a\+)\)\=:E971:/
-        call prop_type_add(name, #{ bufnr: a:bufnr, highlight: hi.name})
+        call prop_type_add(name, #{
+              \ bufnr: a:bufnr,
+              \ highlight: hi.name,
+              \ start_incl: true,
+              \ end_incl: true,
+              \ })
       endtry
       let props += [#{
             \ col: strlen(line) + 1,
@@ -195,7 +211,12 @@ function! synfo#lineWithPropsFromParts(parts, bufnr, lineconfig = #{}) abort
         try
           call prop_type_change(name, #{ bufnr: a:bufnr, highlight: adhoc.name})
         catch /^Vim\%((\a\+)\)\=:E971:/
-          call prop_type_add(name, #{ bufnr: a:bufnr, highlight: adhoc.name})
+          call prop_type_add(name, #{
+                \ bufnr: a:bufnr,
+                \ highlight: adhoc.name
+                \ start_incl: true,
+                \ end_incl: true,
+                \ })
         endtry
         let props += [#{
               \ col: strlen(line) + 1,

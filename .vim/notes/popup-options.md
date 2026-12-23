@@ -296,50 +296,7 @@ echo popup_create('popped', #{
 ```
 
 ```vim
-function! Windicate(winid = win_getid(), content = 1) abort
-  let bd = [1, 1, 1, 1]
+echo popup_create('popped', #{line:'cursor', col:'cursor', pos:'topleft', posinvert:0, fixed:0, flip:1, maxheight:5,minheight:1,maxwidth:10,minwidth:4,title:'up',wrap:1,highlight:'Comment',borderhighlight:['Conceal'],padding:[1,1,1,1],border:[1,1,1,1],borderchars:['-','𐔃','╶','𐔠','𐔏','𐔕','╯','𐔦'],drag:1,resize:1,mask:[[2,-2,2,-2]]})
 
-  let winfo = getwininfo(a:winid)->get(0)
-
-  let wtextoff = get(winfo, 'textoff')
-  let wcol = get(winfo, 'wincol')
-  let wdispcol = max([0, wcol - bd[3]])
-  let wcontentcol = wcol + wtextoff
-
-  let ww = get(winfo, 'width')
-  let wdispw = ww - bd[1] - bd[3]
-  let wcontentw = wdispw - wtextoff
-
-  let wstatush = get(winfo, 'status_height')
-  let wwinbar = get(winfo, 'winbar')
-  let wrow = get(winfo, 'winrow')
-  let wdisprow = max([0, wrow - bd[0]])
-  let wcontentrow = wrow + wwinbar
-
-  let wh = get(winfo, 'height')
-  let wdisph = wh - bd[0] - bd[2]
-  let wcontenth = wh - wstatush - wwinbar
-
-  let popid = popup_create('colcol', #{
-  \ line: a:content ? wcontentrow : wdisprow,
-  \ col: a:content ? wcontentcol : wdispcol,
-  \ pos: 'topleft', posinvert: 0, flip: 0, fixed: 1,
-  \ padding: [0, 0, 0, 0],
-  \ border: bd,
-  \ borderchars: ['!','!','!','!','!','!','!','!'],
-  \ maxheight: a:content ? wcontenth : wdisph,
-  \ minheight: a:content ? wcontenth : wdisph,
-  \ maxwidth: a:content ? wcontentw : wdispw,
-  \ minwidth: a:content ? wcontentw : wdispw,
-  \ opacity: 50,
-  \ time: 4000,
-  \ highlight: 'Error',
-  \ borderhighlight: ['Error'],
-  \ })
-
-endfunc
-
-call Windicate()
-call Windicate(1013, 0)
-
+echo popup_create('', #{line:'cursor', col:'cursor', pos:'topleft', posinvert:0, fixed:0, flip:1, maxheight:5,minheight:1,maxwidth:10,minwidth:4,title:'up',wrap:1,highlight:'Comment',borderhighlight:['Identifier'],padding:[1,1,1,1],border:[1,1,1,1],borderchars:['􀅃','􀅆','􀅄','􀅅','􀄮','􀄯','􀄱','􀄰'],drag:1,resize:1,mask:[[2,-2,2,-2]]})
 ```

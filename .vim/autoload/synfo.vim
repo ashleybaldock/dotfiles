@@ -694,6 +694,7 @@ function! synfo#getregions() abort
         call add(cur, #{
               \   from: c,
               \   to: c,
+              \   lnum: line,
               \   id: id,
               \   chars: char,
               \   contains: [],
@@ -739,7 +740,7 @@ function! synfo#logregion(regions, level, levels) abort
   let textline = a:levels.text
 
   for region in a:regions
-    let hlg = synIDattr(region.id, 'name', 'gui')
+    let hlg = synfo#hlg(region.id)
     let leading = region.from - stackline.total - 1
     let lenregion = region.to - region.from + 1
 
@@ -810,29 +811,44 @@ function! synfo#hilog(regions = synfo#getregions()) abort
   exec cmd
 endfunc
 
+function! synfo#hlg(hlgOrId) abort
+  return type(a:hlgOrId) == type(0) ? synIDattr(a:hlgOrId, 'name', 'gui') : a:hlgOrId
+endfunc
+
+function! synfo#ptid(hlgOrId) abort
+  return 'synfo_' .. synfo#hlg(a:hlgOrId)
+endfunc
+
+function! synfo#hlgAndPtid(hlgOrId) abort
+  return [synfo#hlg(a:hlgOrId), synfo#ptid(a:hlgOrId)]
+endfunc
 
 function! synfo#hiprop(regions = synfo#getregions()) abort
-  let id2hlg= #{}
+  let s:hlg2proptype = #{}
+  let s:proptypes = []
 
   for region in a:regions
-    if !has_key(id2hlg, region.id)
-      let id2hlg[region.id] = synIDattr(region.id, 'name', 'gui')
+    let [hlg, proptype] = synfo#hlgAndPtid(region.id)
+
+    if !has_key(hlg2proptype, hlg)
+      let hlg2proptype[hlg] = proptype
+
+      call prop_type_add(proptype, #{
+            \ bufnr: bufnr(),
+            \ highlight: hlg,
+            \ priority: 0,
+            \ combine: false,
+            \ override: true,
+            \ start_incl: 1,
+            \ end_incl: 1,
+            \})
     endif
-    let hlg = id2hlg[region.id]
-    let ptname = 'synfo_' .. hlg
 
-    call prop_type_add(ptname, #{
-          \ bufnr: bufnr(),
-          \ highlight: hlg,
-          \ priority: 0,
-          \ combine: false,
-          \ override: true,
-          \ start_incl: 1,
-          \ end_incl: 1,
-          \})
-
-    call prop_add(region.from, region.to, #{
+    call prop_add(region.lnum, region.from, #{
           \ type: ptname,
+          \ end_lnum: region.lnum,
+          \ end_col: region.to,
+          \ bufnr: bufnr(),
           \})
   endfor
 endfunc

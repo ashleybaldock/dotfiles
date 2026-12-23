@@ -4,7 +4,10 @@ endif
 let g:mayhem_autoloaded_pop = 1
 
 "
-" See Also: ../plugin/pop.vim
+" Related:
+"   $VIMHOME/plugin/pop.vim
+"   $VIMHOME/plugin/borders.vim
+"   $VIMHOME/plugin/signs.vim
 "
 
 
@@ -39,6 +42,12 @@ let s:borders = #{
   \ },
   \}
 
+function! pop#bd2bdchars(name) abort
+  if has_key(s:borders, a:name)
+    return (s:borders[a:name].bd)
+  endif
+  return ['?','?','?','?','?','?','?','?']
+endfunc
 
 "   \  bd:' ╶╮'..
 "   \     '⎨ ⎬'..
@@ -158,16 +167,16 @@ function! pop#windicate(winid = win_getid(), options = {}) abort
   let wcontenth = wh - wstatush - wwinbar
 
   let popid = popup_create('colcol', #{
-  \ line: a:content ? wcontentrow : wdisprow,
-  \ col: a:content ? wcontentcol : wdispcol,
+  \ line: content ? wcontentrow : wdisprow,
+  \ col: content ? wcontentcol : wdispcol,
   \ pos: 'topleft', posinvert: 0, flip: 0, fixed: 1,
   \ padding: [0, 0, 0, 0],
   \ border: bd,
   \ borderchars: ['!','!','!','!','!','!','!','!'],
-  \ maxheight: a:content ? wcontenth : wdisph,
-  \ minheight: a:content ? wcontenth : wdisph,
-  \ maxwidth: a:content ? wcontentw : wdispw,
-  \ minwidth: a:content ? wcontentw : wdispw,
+  \ maxheight: content ? wcontenth : wdisph,
+  \ minheight: content ? wcontenth : wdisph,
+  \ maxwidth: content ? wcontentw : wdispw,
+  \ minwidth: content ? wcontentw : wdispw,
   \ opacity: opacity,
   \ time: time,
   \ highlight: highlight,

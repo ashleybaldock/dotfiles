@@ -3,6 +3,13 @@ if exists("g:mayhem_loaded_borders")
 endif
 let g:mayhem_loaded_borders = 1
 
+"
+" Related:
+"   $VIMHOME/plugin/pop.vim
+"   $VIMHOME/plugin/signs.vim
+"   $VIMHOME/autoload/pop.vim
+"
+
 let g:mayhem = get(g:, 'mayhem', {})
 
 "  ⎧ Title ╴╴⎫

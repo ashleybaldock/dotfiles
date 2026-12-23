@@ -16,6 +16,7 @@ nnoremap <silent><script> <Plug>(mayhem_synfo_popup) <Cmd>call synfo#popup(winnr
 
 nnoremap <silent><script> <Plug>(mayhem_synfo_on) <Cmd>call synfo#on(winnr())<CR>
 
+
 nnoremap <silent><script> <Plug>(mayhem_synfo_off) <Cmd>call synfo#off(winnr())<CR>
 
 nnoremap <silent><script> <Plug>(mayhem_synfo_toggle) <Cmd>call synfo#toggle(winnr())<CR>

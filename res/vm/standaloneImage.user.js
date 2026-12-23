@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Standalone Images
 // @namespace   mayhem
-// @version     1.2.463
+// @version     1.2.467
 // @author      flowsINtomAyHeM
 // @downloadURL http://localhost:3333/vm/standaloneImage.user.js
 // @match       *://*/*
@@ -131,8 +131,8 @@ const initImage = ({
     pickerZoomX = (pickerZoomY = 1.2);
 
   const canvasPicker = GM_addElement(picker, 'canvas', {
-    width: pickerPxContextX * pickerZoomX,
-    height: pickerPxContextY * pickerZoomY,
+    width: (pickerPxContextX * 2 + 1) * pickerZoomX,
+    height: (pickerPxContextY * 2 + 1) * pickerZoomY,
   });
 
   const onloadImg = (image) => {
@@ -202,6 +202,9 @@ const initImage = ({
         syntax: '<integer>',
       });
 
+      /**
+       *
+       */
       const pickerPxW = pickerPxContextX * 2 + 1,
         pickerPxH = pickerPxContextY * 2 + 1,
         pickerW = pickerPxW * pixelh.value,
@@ -217,7 +220,7 @@ const initImage = ({
         value: pickerW,
         syntax: '<integer>',
       });
-      canvasPicker.setAttribute('width', pickerW);
+      canvasPicker.setAttribute('width', image.naturalWidth);
 
       setRegisteredCSSProperty({
         name: '--picker-px-h',
@@ -229,12 +232,17 @@ const initImage = ({
         value: pickerH,
         syntax: '<integer>',
       });
-      canvasPicker.setAttribute('height', pickerH);
+      canvasPicker.setAttribute('height', image.naturalHeight);
 
       const pickerCtx = canvasPicker.getContext('2d');
       pickerCtx.imageSmoothingEnabled = false;
 
-      pickerCtx.clearRect(0, 0, pickerW, pickerH);
+      pickerCtx.clearRect(
+        0,
+        0,
+        canvasPicker.getAttribute('width'),
+        canvasPicker.getAttribute('height'),
+      );
       pickerCtx.drawImage(
         canvasOriginal,
         pickedPxX - pickerPxContextX,
@@ -243,8 +251,8 @@ const initImage = ({
         pickerPxContextY * 2 + 1,
         0,
         0,
-        pickerW,
-        pickerH,
+        canvasPicker.getAttribute('width'),
+        canvasPicker.getAttribute('height'),
       );
 
       const ctx = canvasOriginal.getContext('2d');
@@ -309,7 +317,7 @@ const initImage = ({
 
     canvasOriginal.addEventListener('mousemove', canvasOriginalOnMove, {});
 
-    const isTiny = naturalw.value + naturalh.value < 200;
+    const isTiny = image.naturalWidth + image.naturalHeight < 200;
     const isTransparent = firstChild?.classList.contains('transparent');
 
     if (isTiny) {

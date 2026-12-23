@@ -2424,3 +2424,40 @@ img.transparent ~ .original > canvas {
   --bgposY-hatch: top var(--px-imtop);
 }
 /*!}}}1 END Hatched background pixel alignment */
+
+.picker > canvas {
+  background-image:
+    linear-gradient(
+      to right,
+      hsl(from var(--cursor-rgba) h s l/50%),
+      hsl(from var(--cursor-rgba) h s l/0%) 30% 70%,
+      hsl(from var(--cursor-rgba) h s l/50%)
+    ),
+    var(--bgimage), linear-gradient(45deg, #2224, #aaa4, #2224), var(--bgimage),
+    var(--bgimage-null);
+  background-repeat: repeat, repeat-x, repeat, repeat-y;
+  background-attachment: local, fixed, local;
+  background-blend-mode: normal, hard-light, overlay;
+  background-clip: padding-box, padding-box, border-box;
+  background-origin: padding-box, padding-box, content-box, content-box;
+  mix-blend-mode: difference;
+  mask-origin: content-box;
+  mask-image: radial-gradient(
+    farthest-side circle at 280% 140%,
+    #0008 0 80%,
+    #fff 0 100%,
+    #0000 100%
+  );
+  mask-size: auto;
+  mask-repeat: repeat;
+  visibility: visible;
+}
+
+:root:has(#tgl_hatch:checked):not(:has(#tgl_pix:checked)) {
+  --bgsize-hatch: var(--bgsizeX-hatch) var(--bgsizeX-hatch);
+}
+
+html {
+  visibility: visible;
+  z-index: 1111;
+}

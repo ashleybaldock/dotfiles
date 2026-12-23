@@ -701,7 +701,7 @@ nnoremap <silent> <CR> <Cmd>nohlsearch<CR><CR>
 " akin to q: q/ and q?
 nnoremap q@ <Cmd>call input('')<CR>
 nnoremap q= "=
-nnoremap q- <Cmd>insert<CR>
+nnoremap q- :insert<CR>
 
 " nnoremap <Leader>a :Ack!<Space>
 " <C-r><C-w> - gets word under cursor

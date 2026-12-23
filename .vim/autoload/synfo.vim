@@ -809,3 +809,30 @@ function! synfo#hilog(regions = synfo#getregions()) abort
 
   exec cmd
 endfunc
+
+
+function! synfo#hiprop(regions = synfo#getregions()) abort
+  let id2hlg= #{}
+
+  for region in a:regions
+    if !has_key(id2hlg, region.id)
+      let id2hlg[region.id] = synIDattr(region.id, 'name', 'gui')
+    endif
+    let hlg = id2hlg[region.id]
+    let ptname = 'synfo_' .. hlg
+
+    call prop_type_add(ptname, #{
+          \ bufnr: bufnr(),
+          \ highlight: hlg,
+          \ priority: 0,
+          \ combine: false,
+          \ override: true,
+          \ start_incl: 1,
+          \ end_incl: 1,
+          \})
+
+    call prop_add(region.from, region.to, #{
+          \ type: ptname,
+          \})
+  endfor
+endfunc

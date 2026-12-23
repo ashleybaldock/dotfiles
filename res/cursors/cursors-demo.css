@@ -123,7 +123,6 @@ section > div > div:hover {
 
 .hotspot::after {
   content: '';
-  background-color: #f00;
   display: block;
   position: absolute;
   outline: var(--outline-width) dashed #f00;
@@ -313,4 +312,88 @@ h3 {
 
 :root {
   --top-height: 28px;
+}
+
+.toggle,
+.toggle > label {
+  grid-template-columns: subgrid;
+  grid-column: auto/span 3;
+}
+
+#display > fieldset {
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  column-gap: 0;
+}
+
+.toggle > label {
+  grid-column: 1/-1;
+}
+
+.toggle > label > div {
+  grid-column: 2;
+}
+
+#display {
+  grid-template-columns: repeat(2, 30fr 100fr auto);
+}
+
+.hotspot::after {
+  content: '';
+  background-image: radial-gradient(
+    farthest-side circle at 50% 50%,
+    red calc(var(--dot-radius) - 0.2px),
+    #0000 calc(var(--dot-radius))
+  );
+  background-repeat: no-repeat;
+  display: block;
+  position: absolute;
+  outline: var(--outline-width) dashed red;
+  width: var(--hotspot-diameter);
+  height: var(--hotspot-diameter);
+  outline-offset: var(--hotspot-diameter);
+  --hotspot-radius: calc(var(--hotspot-diameter) * 0.5);
+  left: calc(
+    (var(--cursor-hotspot-x) * (100% / var(--cursor-width))) -
+      var(--hotspot-radius)
+  );
+  --outline-width: calc(var(--hotspot-radius) * 1);
+  top: calc(
+    (var(--cursor-hotspot-y) * (100% / var(--cursor-height))) -
+      var(--hotspot-radius)
+  );
+  border-radius: 0;
+  --hotspot-diameter: 4px;
+  --dot-diameter: clamp(2px, var(--hotspot-diameter) * 0.5, 2vw);
+  --dot-radius: calc(var(--dot-diameter) * 0.5);
+}
+
+.toggle input {
+  width: 1lh;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  accent-color: #a22;
+  grid-column: 1;
+}
+
+.toggle .icon {
+  grid-column: 3;
+}
+
+.icon .hotspot {
+  margin: 0 1ch;
+  width: 2ch;
+  height: 2ch;
+  --cursor-width: 32;
+  --cursor-height: 32;
+  --cursor-hotspot-x: 16;
+  --cursor-hotspot-y: 16;
+}
+
+.toggle > label > div {
+  grid-column: 2;
+}
+.toggle > label > div.icon {
+  grid-column: 3;
 }

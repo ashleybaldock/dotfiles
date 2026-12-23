@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name          Utils for Userscripts
 // @namespace     mayhem
-// @version       1.1.364
+// @version       1.1.365
 // @author        flowsINtomAyHeM
 // @downloadURL   http://localhost:3333/vm/util.user.js
 // @exclude-match *
@@ -215,7 +215,7 @@ const {
           ? `calc(Infinity${unitIfUnit(u)})`
           : v <= Number.NEGATIVE_INFINITY
             ? `calc(-Infinity${unitIfUnit(u)})`
-            : `calc(${v}${unitIfUnit(u)})`;
+            : `${v}${u ?? ''}`;
 
     const valueAndUnit = (
       v,

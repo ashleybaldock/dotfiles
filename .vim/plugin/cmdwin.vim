@@ -12,11 +12,11 @@ augroup mayhem_cmdwin
   autocmd CmdwinEnter [\/\?] setlocal ft=reg
 
 	autocmd CmdwinEnter * {
-    nnoremap <buffer> q: cq:
-    nnoremap <buffer> q/ cq/
-    nnoremap <buffer> q? cq?
-    nnoremap <buffer> q@ c<Cmd>call input('')<CR>
-    nnoremap <buffer> q= c"=
-    nnoremap <buffer> q- c<Cmd>insert<CR>
+    nnoremap <silent> <buffer> q: cq:
+    nnoremap <silent> <buffer> q/ cq/
+    nnoremap <silent> <buffer> q? cq?
+    nnoremap <silent> <buffer> q@ c<Cmd>call input('')<CR>
+    nnoremap <silent> <buffer> q= c"=
+    nnoremap <silent> <buffer> q- c:insert<CR>
   }
 augroup END
